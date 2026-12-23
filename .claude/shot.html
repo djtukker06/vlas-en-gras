@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>shot</title>
+<style>html,body{margin:0;background:#fff}iframe{display:block;border:0}</style>
+<iframe id="f"></iframe>
+<script>
+// hulpmiddel voor schermafbeeldingen: ?w=1440&h=900&q=.aanbod&off=-60
+const p=new URLSearchParams(location.search), f=document.getElementById('f');
+f.width=p.get('w')||1440; f.height=p.get('h')||900;
+f.onload=()=>{const d=f.contentDocument,w=f.contentWindow;
+  d.documentElement.style.scrollBehavior='auto';
+  const st=d.createElement('style'); st.textContent='.toon{transition:none!important;opacity:1!important;transform:none!important}'; d.head.appendChild(st);
+  d.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');
+  const stap=()=>{d.querySelectorAll('.toon').forEach(e=>e.classList.add('is-zichtbaar')); const e=d.querySelector(p.get('q')||'body');
+    w.scrollTo(0,e.getBoundingClientRect().top+w.scrollY+Number(p.get('off')||0));
+    const uit=p.get('dbg')?[...d.querySelectorAll(p.get('dbg')+' *')].filter(x=>x.getBoundingClientRect().right>w.innerWidth+1).map(x=>x.tagName+'.'+x.className+':'+Math.round(x.getBoundingClientRect().right)).slice(0,12):undefined; document.title=JSON.stringify({iw:w.innerWidth,sw:d.documentElement.scrollWidth,y:Math.round(w.scrollY),uit});};
+  setTimeout(stap,600); setTimeout(stap,1800);};
+f.src='/index.html?n='+Date.now();
+</script>
