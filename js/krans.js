@@ -5,13 +5,12 @@
 
 (() => {
   const hero = document.querySelector('[data-krans-hero]');
-  if (!hero) return;
 
   const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const takkenEl = hero.querySelector('[data-takken]');
-  const kransEl = hero.querySelector('.krans');
-  const pauzeKnop = hero.querySelector('[data-pauze]');
-  const fotos = [...hero.querySelectorAll('[data-foto]')];
+  const takkenEl = hero?.querySelector('[data-takken]');
+  const kransEl = hero?.querySelector('.krans');
+  const pauzeKnop = hero?.querySelector('[data-pauze]');
+  const fotos = hero ? [...hero.querySelectorAll('[data-foto]')] : [];
 
   /* licht = [donker, midden, licht] per bloemkleur */
   const POEDER = ['#c9a98a', '#ead7bd', '#fbf1e1'];
@@ -264,7 +263,126 @@
     return uit;
   };
 
+  /* kralenhanger, schilderij en diamond painting: staan op de plek van een foto die er nog niet is */
+  const VROLIJK = [SOORTEN.warm.kleuren[0], SOORTEN.bont.kleuren[0], SOORTEN.bont.kleuren[2], SOORTEN.bont.kleuren[1], POEDER, BLAD, SOORTEN.bont.kleuren[3]];
+  const kies = (lijst) => lijst[Math.floor(kans() * lijst.length)];
+  const vlak = (kleur, cirkel) => `<rect width="1000" height="1250" fill="${kleur}"/><circle cx="1000" cy="1250" r="640" fill="${cirkel}"/>`;
+  const HOUT = ['#7d5a35', '#a87f4e', '#cfa873'];
+  const kraal = (y, r, k, rond) => `<g transform="translate(0 ${n(y)})">`
+    + (rond ? `<circle r="${n(r)}" fill="${k[1]}"/>` : `<rect x="${n(-r * .8)}" y="${n(-r * .55)}" width="${n(r * 1.6)}" height="${n(r * 1.1)}" rx="${n(r * .3)}" fill="${k[1]}"/>`)
+    + `<path d="M${n(-r * .7)} ${n(r * .3)}Q0 ${n(r * (rond ? 1.15 : .62))} ${n(r * .7)} ${n(r * .3)}" stroke="${k[0]}" stroke-width="${n(r * .22)}" stroke-linecap="round"/>`
+    + `<ellipse cx="${n(-r * .3)}" cy="${n(-r * (rond ? .4 : .22))}" rx="${n(r * .24)}" ry="${n(r * .13)}" fill="${k[2]}" transform="rotate(-24)"/></g>`;
+  const kwast = (y, l, k) => {
+    let d = ['', '', ''];
+    for (let i = 0; i < 26; i++) {
+      const u = tussen(-1, 1);
+      d[i % 3] += `M${n(u * 7)} ${n(y + 12)}q${n(u * 9)} ${n(l * .5)} ${n(u * 15 + tussen(-3, 3))} ${n(l * tussen(.88, 1.04))}`;
+    }
+    return d.map((x, i) => lijn(x, k[i], 3)).join('') + `<rect x="-10" y="${n(y)}" width="20" height="24" rx="8" fill="${k[0]}"/>`;
+  };
+
   const TEKENINGEN = {
+    kralen: () => {
+      zaad = 18;
+      let uit = vlak('#b96a4f', '#a95a41') + lijn('M215 392Q380 250 500 168Q620 250 785 392', STRO[2], 5) + '<circle cx="500" cy="164" r="13" fill="#f3dc9c"/>';
+      const lengtes = [300, 405, 505, 590, 505, 405, 300];
+      lengtes.forEach((lang, i) => {
+        const x = 254 + i * 82;
+        let y = 20;
+        let streng = '';
+        while (y < lang) {
+          const r = tussen(15, 31);
+          y += r;
+          const rond = kans() < .72;
+          streng += kraal(y, r, kans() < .3 ? HOUT : kies(VROLIJK), rond);
+          y += rond ? r : r * .6;
+          if (!rond) y -= r * .1;
+        }
+        uit += zet(x, 392, 0, 1, Math.abs(i - 3) * 90 + 150, lijn(`M0 0V${n(y + 8)}`, STRO[2], 4) + streng + kwast(y + 2, 92, VROLIJK[(i * 2 + 4) % VROLIJK.length]));
+      });
+      return uit + lijn('M176 397C330 384 600 402 826 388', HOUT[0], 30) + lijn('M178 391C330 379 600 396 824 383', HOUT[1], 17) + lijn('M230 385C330 379 420 381 500 384M600 387Q690 386 760 381', HOUT[2], 4);
+    },
+    schilderij: () => {
+      zaad = 27;
+      const verf = [SOORTEN.bont.kleuren[1], SOORTEN.bont.kleuren[0], SOORTEN.warm.kleuren[0], SOORTEN.bont.kleuren[2]];
+      let uit = vlak('#7f9a96', '#6d8986');
+      uit += lijn('M500 150L250 1300M500 150L750 1300M500 150V980', HOUT[0], 30) + lijn('M496 150L246 1300M496 150L746 1300', HOUT[1], 18);
+      uit += `<rect x="212" y="316" width="576" height="630" rx="8" fill="#000" opacity=".14"/><rect x="204" y="300" width="576" height="630" rx="8" fill="#fbf7f1"/>`;
+      uit += lijn('M190 948H796', HOUT[0], 34) + lijn('M190 942H796', HOUT[1], 20);
+      /* losse streken: lucht, gras en zon */
+      let lucht = '';
+      for (let i = 0; i < 13; i++) lucht += `M${n(tussen(236, 420))} ${n(345 + i * 27)}q${n(tussen(60, 130))} ${n(tussen(-16, 16))} ${n(tussen(230, 330))} ${n(tussen(-8, 8))}`;
+      uit += `<g opacity=".55">${lijn(lucht, '#a9d3d4', 24)}</g>`;
+      let gras = '';
+      for (let i = 0; i < 46; i++) gras += `M${n(232 + i * 11.4)} 905q${n(tussen(-10, 10))} -40 ${n(tussen(-16, 16))} ${n(-tussen(60, 120))}`;
+      uit += lijn(gras, BLAD[1], 13) + lijn(gras.slice(0, gras.length >> 1).replace(/M[^M]*$/, ''), BLAD[0], 6);
+      uit += '<circle cx="680" cy="400" r="50" fill="#efb92f"/>' + lijn('M680 326v-14M606 400h-14M628 348l-10-10M628 452l-10 10M680 474v14M732 452l8 8', '#efb92f', 11);
+      const bloem = (x, y, r, k, voet, wacht) => {
+        let b = '';
+        for (let i = 0; i < 8; i++) b += `<ellipse cy="${n(-r * .62)}" rx="${n(r * .27)}" ry="${n(r * .42)}" fill="${k[i % 2 ? 1 : 2]}" transform="rotate(${n(i * 45 + tussen(-5, 5))})"/>`;
+        return lijn(`M${x} ${y}Q${x + 18} ${(y + voet) / 2} ${x - 6} ${voet}`, BLAD[0], 13) + zet(x, y, tussen(-10, 10), 1, wacht, b + `<circle r="${n(r * .27)}" fill="${k === verf[1] ? SOORTEN.warm.kleuren[0][0] : '#efb92f'}"/>`);
+      };
+      uit += bloem(330, 620, 88, verf[3], 890, 500) + bloem(640, 650, 82, verf[1], 890, 650) + bloem(478, 530, 124, verf[0], 890, 350);
+      /* verfklodders en een penseel op de ezel */
+      [[262, 1080, 40, 2], [390, 1128, 52, 0], [540, 1098, 44, 1], [672, 1140, 50, 3]].forEach(([x, y, r, i]) => {
+        uit += zet(x, y, tussen(-12, 12), 1, 700 + i * 80, `<path d="M${-r} 0C${-r} ${n(-r * .8)} ${n(-r * .2)} ${n(-r * .7)} ${n(r * .2)} ${n(-r * .62)}S${n(r * 1.2)} ${n(-r * .4)} ${r} ${n(r * .1)}S${n(r * .3)} ${n(r * .7)} ${n(-r * .2)} ${n(r * .6)}S${-r} ${n(r * .5)} ${-r} 0" fill="${verf[i][1]}"/><path d="M${n(-r * .45)} ${n(-r * .2)}q${n(r * .3)} ${n(-r * .3)} ${n(r * .7)} ${n(-r * .14)}" stroke="${verf[i][2]}" stroke-width="7" stroke-linecap="round"/>`);
+      });
+      uit += `<g transform="translate(800 1010) rotate(24)">${lijn('M0 0V-230', HOUT[2], 17)}<rect x="-13" y="-282" width="26" height="56" rx="4" fill="#c9c4bb"/><path d="M-14 -282C-20 -330 -4 -346 2 -372C10 -346 20 -326 14 -282Z" fill="${verf[0][1]}"/></g>`;
+      return uit;
+    },
+    diamant: () => {
+      zaad = 39;
+      let uit = vlak('#c78d86', '#b87a74');
+      const Z = 34;
+      const steen = (k, z = Z) => `<rect width="${z}" height="${z}" fill="${k[1]}"/><path d="M0 0H${z}L${z * .72} ${z * .28}H${z * .28}V${z * .72}L0 ${z}Z" fill="${k[2]}"/><path d="M${z} 0V${z}H0L${z * .28} ${z * .72}H${z * .72}V${z * .28}Z" fill="${k[0]}" opacity=".55"/>`;
+      const HEMEL = ['#6fa8ad', '#9fd0d2', '#cdeaea'];
+      const GROEN = ['#55704f', '#7d9b73', '#b0c7a5'];
+      const [rood, geel, , paars] = [SOORTEN.bont.kleuren[1], SOORTEN.bont.kleuren[0], 0, SOORTEN.bont.kleuren[3]];
+      const kleurVan = (kx, ky) => {
+        const dx = kx - 8;
+        const dy = ky - 7;
+        const a = Math.hypot(dx, dy);
+        const blad = 4.4 + 2 * Math.cos(6 * Math.atan2(dy, dx) + Math.PI);
+        if (a < 1.7) return geel;
+        if (a < blad) return a > blad - 1.25 ? SOORTEN.warm.kleuren[0] : rood;
+        if (ky > 8 && Math.abs(dx) < 1) return GROEN;
+        if (ky > 12 && Math.abs(Math.abs(dx) - (17 - ky) * 1.1) < 1.3) return GROEN;
+        if (ky > 17) return GROEN;
+        return (kx * 7 + ky * 13) % 29 === 0 ? paars : HEMEL;
+      };
+      uit += '<g transform="translate(196 262) rotate(-3 300 340)"><rect x="-22" y="-14" width="640" height="726" rx="10" fill="#000" opacity=".14"/><rect x="-30" y="-30" width="640" height="726" rx="10" fill="#fbf7f1"/>';
+      for (let y = 0; y < 20; y++) {
+        for (let x = 0; x < 17; x++) {
+          const k = kleurVan(x, y);
+          /* rechtsonder is nog niet af: daar zie je alleen de voorgedrukte vakjes */
+          const af = x + y * 1.1 < 29 + ((x * 5 + y * 3) % 4);
+          uit += `<g transform="translate(${x * Z} ${y * Z - 6})">${af ? steen(k) : `<rect x="1" y="1" width="${Z - 2}" height="${Z - 2}" fill="${k[2]}" opacity=".5"/><circle cx="17" cy="17" r="4" fill="${k[0]}" opacity=".6"/>`}</g>`;
+        }
+      }
+      uit += '</g>';
+      [[250, 1090, 12, rood], [330, 1150, -20, geel], [410, 1085, 34, HEMEL], [492, 1140, 8, paars], [575, 1092, -14, SOORTEN.warm.kleuren[0]], [300, 1040, 50, GROEN], [640, 1160, 28, rood], [520, 1050, 60, geel]].forEach(([x, y, d, k], i) => {
+        uit += zet(x, y, d, 1, 300 + i * 70, steen(k, 38));
+      });
+      return uit + `<g transform="translate(880 1130) rotate(-38)">${lijn('M0 0V-250', '#f3cbd6', 26)}${lijn('M-5 -20V-230', '#fff', 5)}<path d="M-13 -250H13L5 -300H-5Z" fill="#c9c4bb"/><g transform="translate(-19 -336)">${steen(HEMEL, 38)}</g></g>`;
+    },
+    kransbont: () => bouwKrans('bont', { lang: [-22, 20], kort: [112, 11], hart: 3 }),
+    /* fotopagina: hoge grassen die links en rechts van de deur uit de vloer groeien */
+    deur: () => {
+      zaad = 64;
+      const kleuren = [SOORTEN.warm.kleuren[0], SOORTEN.warm.kleuren[1], SOORTEN.warm.kleuren[2], POEDER];
+      const mix = ['pluim', 'graan', 'staart', 'pluim', 'gips', 'blad', 'staart', 'lavendel'];
+      let uit = '';
+      [[285, 13, 1], [850, 15, 1.12]].forEach(([midden, aantal, maat]) => {
+        for (let i = 0; i < aantal; i++) {
+          const vorm = mix[i % mix.length];
+          const kleur = vorm === 'pluim' ? POEDER : kleuren[i % kleuren.length];
+          const plek = ((i * 5) % aantal) / (aantal - 1) - .5;
+          const L = (330 - 190 * (i / aantal)) * (1 - Math.abs(plek) * .35);
+          uit += zet(midden + plek * 190, 1004, plek * 34 + tussen(-5, 5), maat, 250 + i * 55, TEKEN[vorm](L, kleur));
+        }
+      });
+      return uit;
+    },
     /* sectie 6: de volle krans; de tekening is gedraaid, zodat het hart onderaan zit */
     slot: () => bouwKrans('warm', { lang: [-52, 30], kort: [136, 30], hart: 5 }),
     /* sectie 5: een licht boeket tussen de foto's (tekenvlak 1000 x 1700) */
@@ -555,6 +673,9 @@
     }, { threshold: .3 });
     veldKijker.observe(veldDoek.parentElement);
   }
+
+  /* vanaf hier alleen nog de ring op de homepage */
+  if (!hero) return;
 
   const cache = {};
   const plaats = (naam) => {

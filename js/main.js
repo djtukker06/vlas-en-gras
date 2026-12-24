@@ -48,7 +48,7 @@
 
   /* ---------- de meelopende knop: zichtbaar tussen de hero en het reserveren ---------- */
   const zweef = document.querySelector('.zweef');
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.hero, .binnen');
   const eind = document.getElementById('reserveren');
   if (zweef && hero && eind) {
     const zet = () => {

@@ -26,7 +26,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/krans-paars-1300.webp" type="image/webp"
         imagesrcset="assets/img/krans-paars-760.webp 760w, assets/img/krans-paars-1300.webp 1300w" imagesizes="(max-width: 1040px) 92vw, 48vw">
-  <link rel="stylesheet" href="css/style.css?v=20261224c">
+  <link rel="stylesheet" href="css/style.css?v=20261224g">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -54,10 +54,16 @@
       "name": "Workshop droogbloemenkrans",
       "description": "In ongeveer anderhalf uur maak je je eigen droogbloemenkrans, met 2 t/m 8 personen. Inclusief koffie of thee met iets lekkers.",
       "priceSpecification": {
-        "@type": "PriceSpecification",
-        "minPrice": 44.5,
+        "@type": "UnitPriceSpecification",
+        "price": 34.5,
         "priceCurrency": "EUR"
       }
+    },
+    {
+      "@type": "Offer",
+      "name": "Workshop kralenhanger",
+      "description": "In ongeveer anderhalf uur maak je je eigen wandhanger met kralen. Inclusief koffie of thee met iets lekkers.",
+      "priceSpecification": { "@type": "UnitPriceSpecification", "price": 34.5, "priceCurrency": "EUR" }
     }
   ]
 }
@@ -88,7 +94,8 @@
       <ul class="nav__links" id="nav-links">
         <li><a href="#zo-gaat-het">Zo gaat het</a></li>
         <li><a href="#workshops">Workshops</a></li>
-        <li><a href="#groepen">Met je groep</a></li>
+        <li><a href="kinderfeestjes.html">Kinderfeestjes</a></li>
+        <li><a href="fotos.html">Kijk binnen</a></li>
         <li><a class="btn btn--klein" href="#reserveren">Reserveer</a></li>
       </ul>
     </nav>
@@ -122,7 +129,7 @@
               Reserveer een workshop
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="hero__prijs" href="#droogbloemenkrans">vanaf €&nbsp;44,50 p.p.</a>
+            <a class="hero__prijs" href="#workshops">Bekijk wat je kunt doen</a>
           </div>
         </div>
 
@@ -247,19 +254,18 @@
       </div>
     </section>
 
-    <!-- 3. Wat kom jij doen? De groene wand uit de hero met drie grote fotobogen. Elke boog heeft
-         een eigen getekende versiering (js/krans.js, data-tekening): "bos" (bont bosje bloemen),
-         "toef" (feestelijke bloemen boven op de boog) of "stuk" (pampas, eucalyptus en geel).
-         WP-velden: titel (laatste woord in accentkleur), intro, korte noot. Herhaler "aanbod"
-         (3): foto (staand, met alt-tekst), versiering (keuze), titel, tekst, linktekst,
-         link (een sectie op de pagina of een WhatsApp-bericht). -->
+    <!-- 3. Wat kom jij doen? De groene wand uit de hero met drie grote fotobogen. Een boog heeft
+         een foto met getekende versiering, of een tekening (js/krans.js, data-tekening). Van de
+         kralenhanger is nog geen foto; zodra die er is, komt die op de plek van de tekening.
+         WP-velden: titel (laatste woord in accentkleur), intro, korte noot. Herhaler "aanbod" (3):
+         foto of tekening, titel, prijs, tekst, linktekst, link. -->
     <section class="maken" id="workshops" aria-labelledby="maken-titel">
       <div class="maken__binnen">
         <div class="maken__kop toon">
           <h2 id="maken-titel">Wat kom jij <span>doen?</span></h2>
           <div class="maken__intro">
-            <p class="intro">Bij vlas en gras maak je het zelf, vier je een feestje of laat je iets voor je maken.</p>
-            <p class="maken__noot">In ons atelier aan de Sluiskolk 14 in Vroomshoop</p>
+            <p class="intro">Twee workshops voor volwassenen en creatieve feestjes voor kinderen.</p>
+            <p class="maken__noot">In ons atelier aan de Sluiskolk 14 in Vroomshoop. <a href="fotos.html">Kijk binnen</a></p>
           </div>
         </div>
 
@@ -270,31 +276,33 @@
                 <span class="poort__foto"><img src="assets/img/maken-workshop.webp" width="1000" height="1250" loading="lazy" alt="Een hand houdt een kleurrijk bosje pampas en droogbloemen tegen een gouden ring op de werkbank"></span>
                 <svg viewBox="0 0 1000 1250" fill="none" aria-hidden="true" data-tekening="bos"></svg>
               </span>
-              <h3>Een workshop volgen</h3>
-              <p>Maak een droogbloemenkrans of een wandhanger met kralen. De krans vanaf €&nbsp;44,50 per persoon.</p>
+              <h3>Droogbloemenkrans</h3>
+              <span class="poort__prijs">€&nbsp;34,50 per persoon</span>
+              <p>Maak in anderhalf uur je eigen krans, met koffie of thee en iets lekkers erbij.</p>
               <span class="poort__meer">Bekijk de workshop <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </li>
           <li class="toon">
-            <a class="poort" rel="noopener" href="https://wa.me/31616435685?text=Hoi%21%20Ik%20wil%20graag%20meer%20weten%20over%20een%20kinderfeestje%20bij%20vlas%20en%20gras.">
+            <a class="poort" rel="noopener" href="https://wa.me/31616435685?text=Hoi%21%20Ik%20wil%20graag%20meer%20weten%20over%20de%20workshop%20kralenhanger.">
+              <span class="poort__boog">
+                <span class="poort__foto"><svg viewBox="0 0 1000 1250" fill="none" role="img" aria-label="Tekening van een wandhanger met gekleurde kralen aan een tak" preserveAspectRatio="xMidYMid slice" data-tekening="kralen"></svg></span>
+              </span>
+              <h3>Kralenhanger</h3>
+              <span class="poort__prijs">€&nbsp;34,50 per persoon</span>
+              <p>Rijg in anderhalf uur je eigen wandhanger, met koffie of thee en iets lekkers erbij.</p>
+              <span class="poort__meer">Vraag naar een datum <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li class="toon">
+            <a class="poort" href="kinderfeestjes.html">
               <span class="poort__boog">
                 <span class="poort__foto"><img src="assets/img/maken-feest.webp" width="1000" height="1250" loading="lazy" alt="Vlaggetjes, lampions en een vaas met pampaspluimen in de workshopruimte"></span>
                 <svg viewBox="0 0 1000 1250" fill="none" aria-hidden="true" data-tekening="toef"></svg>
               </span>
-              <h3>Een kinderfeestje vieren</h3>
-              <p>Vanaf 6 jaar. De kinderen gaan schilderen, maken een wandhanger met kralen of doen diamond painting.</p>
-              <span class="poort__meer">Vraag naar een feestje <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </a>
-          </li>
-          <li class="toon">
-            <a class="poort" rel="noopener" href="https://wa.me/31616435685?text=Hoi%21%20Ik%20wil%20graag%20meer%20weten%20over%20decoratie%20op%20maat.">
-              <span class="poort__boog">
-                <span class="poort__foto"><img src="assets/img/maken-opmaat.webp" width="1000" height="1250" loading="lazy" alt="Een bloemstuk op maat met pampas, eucalyptus en gele pluimen op een houten boog"></span>
-                <svg viewBox="0 0 1000 1250" fill="none" aria-hidden="true" data-tekening="stuk"></svg>
-              </span>
-              <h3>Iets laten maken</h3>
-              <p>Liever kant-en-klaar? Wij maken decoratie op maat, in jouw kleuren en jouw stijl.</p>
-              <span class="poort__meer">Stuur een appje <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              <h3>Kinderfeestje</h3>
+              <span class="poort__prijs">Vanaf €&nbsp;15,00 per kind</span>
+              <p>Schilderen, een kralenhanger maken of diamond painting. Met ranja en lekkernijen.</p>
+              <span class="poort__meer">Bekijk de feestjes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </li>
         </ul>
@@ -327,7 +335,11 @@
           <dl class="aanbod__feiten">
             <div class="aanbod__feit">
               <dt>Prijs</dt>
-              <dd>Vanaf €&nbsp;44,50 p.p.</dd>
+              <dd>€&nbsp;34,50 p.p., met koffie of thee</dd>
+            </div>
+            <div class="aanbod__feit">
+              <dt>Met hapjes</dt>
+              <dd>+ €&nbsp;10,00 p.p., vanaf 4 personen</dd>
             </div>
             <div class="aanbod__feit">
               <dt>Duur &amp; groep</dt>
@@ -370,7 +382,7 @@
             </span>
           </h2>
           <p class="intro">Op zoek naar een uitje dat eens wat anders is? Kom met je groep een krans maken, voor een verjaardag, vrijgezellenfeest of gewoon omdat het kan.</p>
-          <p>Jullie zitten met 2 t/m 8 personen aan de werkbank. Vraag ook naar onze groepsacties!</p>
+          <p>Jullie zitten met 2 t/m 8 personen aan de werkbank. Vanaf 4 personen kun je er hapjes bij nemen, voor €&nbsp;10,00 per persoon extra.</p>
           <a class="btn btn--wit" href="#reserveren">Plan een uitje
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -427,9 +439,11 @@
       </div>
       <nav class="voet__blok" aria-label="Onderaan de pagina">
         <h3>Bekijk</h3>
-        <a href="#zo-gaat-het">Zo gaat het</a><br>
         <a href="#workshops">Workshops</a><br>
-        <a href="#groepen">Met je groep</a>
+        <a href="kinderfeestjes.html">Kinderfeestjes</a><br>
+        <a href="#groepen">Met je groep</a><br>
+        <a href="fotos.html">Kijk binnen</a><br>
+        <a href="https://wa.me/31616435685?text=Hoi%21%20Ik%20wil%20graag%20meer%20weten%20over%20decoratie%20op%20maat." rel="noopener">Decoratie op maat</a>
       </nav>
       <address class="voet__blok">
         <h3>Adres</h3>
@@ -448,7 +462,7 @@
 
   <a class="btn zweef" href="#reserveren">Reserveer</a>
 
-  <script src="js/krans.js?v=20261224c"></script>
-  <script src="js/main.js?v=20261224c"></script>
+  <script src="js/krans.js?v=20261224g"></script>
+  <script src="js/main.js?v=20261224g"></script>
 </body>
 </html>

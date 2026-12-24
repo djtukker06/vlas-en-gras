@@ -644,6 +644,8 @@ a { color: inherit; }
   pointer-events: none;
 }
 .poort h3 { margin-top: calc(var(--m) * 2.5); font-size: calc(var(--m) * 1.9); line-height: 1.15; color: var(--creme); }
+.poort__foto svg { display: block; width: 100%; height: 100%; }
+.poort__prijs { margin-top: .5em; font-family: var(--kop); font-size: calc(var(--m) * 1.3); line-height: 1.3; color: var(--bloei); }
 .poort p {
   max-width: calc(var(--m) * 23);
   margin: .7em 0 1.4em;
@@ -924,6 +926,192 @@ a { color: inherit; }
   border: calc(var(--m) * .18) solid #c79c4b;
   border-radius: 50%;
 }
+
+/* --------------------------------------------------------------------------
+   Fotopagina "Kijk binnen" (fotos.html)
+   -------------------------------------------------------------------------- */
+
+.maken__noot a { text-underline-offset: .25em; text-decoration-color: var(--bloei); white-space: nowrap; }
+.nav__links a[aria-current]:not(.btn)::after { transform: scaleX(1); }
+
+/* binnenkomst: de deur staat op de onderrand van de muur */
+.binnen {
+  overflow: hidden;
+  margin-top: calc(var(--nav-h) * -1);
+  padding-top: var(--nav-h);
+  background: var(--muur);
+  color: var(--creme);
+}
+.binnen__vlak {
+  --hoog: min(100svh - var(--nav-h) - 1.5rem, var(--toneel) * .585);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  max-width: var(--toneel);
+  min-height: calc(100svh - var(--nav-h));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.binnen__tekst { position: relative; z-index: 1; align-self: center; padding-block: 2rem; }
+.binnen h1 {
+  font-size: max(3.4rem, min(var(--toneel) * .078, 12.8svh));
+  line-height: .95;
+  letter-spacing: -.025em;
+  color: var(--creme);
+  white-space: nowrap;
+}
+.binnen__deur { position: relative; width: calc(var(--hoog) * .88); height: var(--hoog); }
+.binnen__deur img {
+  position: absolute;
+  bottom: 0;
+  object-fit: cover;
+  border: calc(var(--m) * .2) solid #c79c4b;
+  border-bottom: 0;
+  border-radius: 50vw 50vw 0 0;
+}
+.binnen__deur .binnen__open { right: 2%; width: 64%; height: 100%; }
+.binnen__deur .binnen__raam { left: 0; width: 31%; height: 50%; }
+.binnen__deur svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* kinderfeestjes: ronde foto's als lampions aan een messing roede, die rechts het scherm uit loopt */
+.feest { background: #9f4e36; }
+.binnen.feest .binnen__vlak { align-items: start; }
+@media (min-width: 1040.02px) and (min-aspect-ratio: 105 / 100) {
+  .feest .binnen__vlak { --hoog: min(100svh - var(--nav-h) - 1.5rem, var(--toneel) * .62); }
+}
+.feest .hero__acties { max-width: none; }
+.feest__roede {
+  position: relative;
+  width: calc(var(--hoog) * .98);
+  height: var(--hoog);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.feest__roede::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--m) * 1.5);
+  left: 0;
+  width: 100vw;
+  height: calc(var(--m) * .4);
+  border-radius: 1rem;
+  background: linear-gradient(#f3dc9c, #c79c4b 45%, #a47c35);
+}
+.feest__roede li { position: absolute; top: calc(var(--m) * 1.7 + var(--koord)); width: var(--b); }
+.feest__roede li::before { content: ""; position: absolute; bottom: 100%; left: calc(50% - 1px); width: 2px; height: var(--koord); background: #e3c479; }
+.feest__roede img { width: 100%; aspect-ratio: 1; object-fit: cover; border: calc(var(--m) * .2) solid #c79c4b; border-radius: 50%; }
+.feest__een { --b: 59%; --koord: calc(var(--hoog) * .34); left: 20%; }
+.feest__twee { --b: 32%; --koord: calc(var(--hoog) * .1); right: 0; }
+.feest__een img { object-position: 50% 12%; }
+.feest__drie { --b: 25%; --koord: calc(var(--hoog) * .1); left: 4%; }
+.feest__twee img { object-position: 50% 30%; }
+.aanbod--zand { background: var(--zand); }
+@media (prefers-reduced-motion: no-preference) {
+  .feest__roede li { transform-origin: 50% calc(var(--koord) * -1); animation: slinger 7s ease-in-out infinite alternate; }
+  .feest__roede li:nth-child(2) { animation-duration: 5.5s; animation-delay: -2s; }
+  .feest__roede li:nth-child(3) { animation-duration: 6.2s; animation-delay: -4s; }
+}
+@keyframes slinger { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+
+/* een wand met foto's */
+.wand { overflow: hidden; padding: var(--ruimte) var(--pad); }
+.wand__binnen { max-width: calc(var(--toneel) - var(--pad) * 2); margin-inline: auto; }
+.wand h2 { font-size: clamp(2.6rem, 5.5vw, var(--m) * 5.15); }
+.wand h2 span { color: var(--terracotta); }
+.wand .intro { font-size: calc(var(--m) * 1.25); line-height: 1.5; }
+.wand--terra { background: #9f4e36; color: var(--creme); }
+.wand--groen { background: var(--muur); color: var(--creme); }
+.wand--terra h2, .wand--groen h2 { color: var(--creme); }
+.wand--terra h2 span, .wand--groen h2 span { color: var(--bloei); }
+.wand--terra :focus-visible, .wand--groen :focus-visible { outline-color: var(--creme); }
+.wand__kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  margin-bottom: max(3rem, var(--toneel) * .045);
+}
+.wand__kop .intro { max-width: calc(var(--m) * 27); padding-bottom: .25rem; }
+
+/* een rij: elke foto krijgt breedte naar verhouding, zodat ze even hoog zijn zonder bij te snijden */
+.fotorij { --kier: calc(var(--toneel) * .012); display: flex; gap: var(--kier); }
+.fotorij + .fotorij { margin-top: calc(var(--toneel) * .012); }
+.fotorij__tekst { flex: 1.05 1 0; align-self: center; min-width: 0; padding-right: calc(var(--toneel) * .03); }
+.fotorij__tekst:last-child { padding: 0 0 0 calc(var(--toneel) * .03); }
+.fotorij__tekst .intro { max-width: 22em; margin-top: 1.1em; }
+.foto {
+  position: relative;
+  flex: .6665 1 0;
+  display: block;
+  min-width: 0;
+  aspect-ratio: 1333 / 2000;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+.foto--breed { flex-grow: 1.5004; aspect-ratio: 2000 / 1333; }
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  transition: filter .5s ease, scale .7s var(--ease);
+}
+.foto:hover img { scale: 1.015; filter: brightness(1.06); }
+
+/* kransen in bogen, om en om hoger en lager */
+.bogenrij { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--toneel) * .03); padding-bottom: calc(var(--toneel) * .05); }
+.foto--boog { border-radius: 50vw 50vw 0 0; }
+.foto--boog img { border: calc(var(--m) * .2) solid #c79c4b; }
+.foto--boog:nth-child(even) { translate: 0 calc(var(--toneel) * .05); }
+.foto--boog svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* de ruimte: een hoge foto met twee rijen ernaast, samen precies even hoog */
+.kamer { display: grid; grid-template-columns: .622fr 1fr; gap: calc(var(--toneel) * .012); }
+.kamer__hoog { aspect-ratio: auto; height: 100%; }
+.kamer__hoog img { position: absolute; inset: 0; }
+
+/* foto groot */
+.kijker {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #262d23;
+  color: var(--creme);
+  overscroll-behavior: contain;
+}
+.kijker[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.kijker::backdrop { background: #262d23; }
+.kijker__beeld { display: grid; place-items: center; min-height: 0; padding: clamp(1rem, 3vh, 2.5rem) clamp(1rem, 7vw, 9rem) 0; touch-action: pan-y pinch-zoom; }
+.kijker__beeld img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 4px; }
+.kijker__voet { display: flex; align-items: center; justify-content: center; gap: 1.5rem; min-height: 5.5rem; padding: .75rem var(--pad); font-size: var(--m); text-align: center; }
+.kijker__voet span { flex: none; font-family: var(--kop); font-size: 1.2em; color: var(--bloei); }
+.kijker button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: max(3rem, var(--m) * 3);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: #262d23;
+  color: var(--creme);
+  cursor: pointer;
+  transition: background-color .25s, color .25s;
+}
+.kijker button:hover { background: var(--creme); color: var(--inkt); }
+.kijker button svg { width: 50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kijker :focus-visible { outline-color: var(--creme); }
+.kijker__sluit { top: 1.25rem; right: clamp(1rem, 2vw, 2.5rem); }
+.kijker__terug, .kijker__verder { top: calc(50% - 4rem); }
+.kijker__terug { left: clamp(1rem, 2vw, 2.5rem); }
+.kijker__verder { right: clamp(1rem, 2vw, 2.5rem); }
 
 /* --------------------------------------------------------------------------
    Voet
@@ -1217,4 +1405,28 @@ a { color: inherit; }
   .reserveer .btn { width: 100%; justify-content: center; }
   .voet__binnen { grid-template-columns: repeat(2, auto); gap: 2.25rem 2rem; }
   .voet__blok:last-child { grid-column: 1 / -1; }
+}
+
+/* fotopagina op kleinere schermen */
+@media (max-width: 1040px), (max-aspect-ratio: 105 / 100) {
+  .binnen__vlak { --hoog: min((100vw - var(--pad) * 2) / .88, 52rem); grid-template-columns: minmax(0, 1fr); min-height: 0; justify-items: center; }
+  .binnen__tekst { justify-self: start; padding-block: 2rem 2.5rem; }
+  .binnen h1 { font-size: clamp(3.25rem, 15.5vw, 8rem); }
+}
+@media (max-width: 700px) {
+  .fotorij { flex-wrap: wrap; --kier: .6rem; }
+  .fotorij + .fotorij { margin-top: .6rem; }
+  .fotorij__tekst,
+  .fotorij__tekst:last-child { flex: 0 0 100%; order: -1; padding: 0 0 1.75rem; }
+  .foto { flex: 1 1 calc(50% - .3rem); }
+  .foto--breed { flex-basis: 100%; }
+  .bogenrij { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.1rem; padding-bottom: 2.5rem; }
+  .foto--boog:nth-child(even) { translate: 0 2.5rem; }
+  .kamer { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .kamer__hoog { aspect-ratio: 4 / 5; }
+  .kijker__beeld { padding-inline: .75rem; padding-top: 5.25rem; }
+  .kijker__voet { min-height: 9.5rem; align-items: flex-start; }
+  .kijker__terug, .kijker__verder { top: auto; bottom: 1.25rem; }
+  .kijker__terug { left: calc(50% - 3.75rem); }
+  .kijker__verder { right: calc(50% - 3.75rem); }
 }

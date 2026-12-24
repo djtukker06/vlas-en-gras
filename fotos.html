@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- WP: titel, beschrijving, canonical, deelafbeelding en de bedrijfsgegevens hieronder komen in het
+       thema uit de site-instellingen of een SEO-plugin; hier staan ze vast voor de statische versie. -->
+  <title>Kijk binnen in ons atelier in Vroomshoop | vlas en gras</title>
+  <meta name="description" content="Foto's van het atelier van vlas en gras in Vroomshoop: de bloemenwand, de werkbank en de droogbloemenkransen die deelnemers maken.">
+  <link rel="canonical" href="https://www.vlasengras.nl/fotos.html">
+  <meta name="theme-color" content="#4D5C47">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="vlas en gras">
+  <meta property="og:title" content="Kijk binnen in ons atelier in Vroomshoop | vlas en gras">
+  <meta property="og:description" content="Foto's van het atelier van vlas en gras in Vroomshoop: de bloemenwand, de werkbank en de droogbloemenkransen die deelnemers maken.">
+  <meta property="og:url" content="https://www.vlasengras.nl/fotos.html">
+  <meta property="og:image" content="https://www.vlasengras.nl/assets/img/og-vlas-en-gras.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Een krans van pampas en droogbloemen aan een gouden ring op de werkbank">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/alice-latin-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261224g">
+  <script>document.documentElement.classList.add('js');</script>
+
+</head>
+<body>
+  <!-- Fotopagina "Kijk binnen". Menu, reserveren en voet zijn dezelfde template-parts als op de homepage. -->
+  <a class="skip" href="#main">Ga direct naar de inhoud</a>
+
+  <!-- Menu. WP: WordPress-menu "hoofdmenu"; de laatste link is de knop. -->
+  <header class="kop" id="top">
+    <nav class="nav" aria-label="Hoofdnavigatie">
+      <a class="logo" href="index.html" aria-label="vlas en gras, naar de homepage">
+        <img src="assets/img/logo/logo-donker.png" width="613" height="87" alt="vlas en gras">
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav__toggle-label">Menu</span>
+        <span class="nav__toggle-icon" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html#zo-gaat-het">Zo gaat het</a></li>
+        <li><a href="index.html#workshops">Workshops</a></li>
+        <li><a href="kinderfeestjes.html">Kinderfeestjes</a></li>
+        <li><a href="fotos.html" aria-current="page">Kijk binnen</a></li>
+        <li><a class="btn btn--klein" href="#reserveren">Reserveer</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. Binnenkomst: de groene muur van het atelier met een deur en een raam. De grassen naast de
+         deur worden getekend in js/krans.js (data-tekening "deur").
+         WP-velden: titel (laatste woord in accentkleur), intro, foto in de deur, foto in het raam. -->
+    <section class="binnen" aria-labelledby="binnen-titel">
+      <div class="binnen__vlak">
+        <div class="binnen__tekst">
+          <h1 id="binnen-titel">
+            <span class="regel-mask"><span class="regel">Kom binnen</span></span>
+            <span class="regel-mask"><span class="regel regel--bloei">kijken.</span></span>
+          </h1>
+          <p class="hero__intro">Een wand vol droogbloemen, een werkbank met verfvlekken en altijd wel ergens een krans in de maak. Zo ziet het eruit bij ons in Vroomshoop.</p>
+        </div>
+        <div class="binnen__deur">
+          <img class="binnen__raam" src="assets/img/binnen/02061-klein.webp" srcset="assets/img/binnen/02061-klein.webp 700w, assets/img/binnen/02061.webp 1333w" sizes="(max-width: 1040px) 40vw, 18vw" width="1333" height="2000" alt="De bloemenwand: gekleurde droogbloemen in papieren puntzakken">
+          <img class="binnen__open" src="assets/img/binnen/02097-klein.webp" srcset="assets/img/binnen/02097-klein.webp 700w, assets/img/binnen/02097.webp 1333w" sizes="(max-width: 1040px) 58vw, 32vw" width="1333" height="2000" fetchpriority="high" alt="Het atelier met pampas, vazen en houten vakken langs het raam">
+          <svg viewBox="0 0 880 1000" fill="none" aria-hidden="true" data-tekening="deur"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 t/m 5. Vier wanden met foto's. Foto's staan er helemaal op, niet bijgesneden; een klik
+         opent ze groot (js/fotos.js). WP-velden per wand: titel, tekst en een galerij; de rijen
+         vullen zichzelf, liggend en staand door elkaar kan. -->
+    <section class="wand" aria-labelledby="kleur-titel">
+      <div class="wand__binnen">
+        <div class="fotorij">
+          <div class="fotorij__tekst toon"><h2 id="kleur-titel">Kies maar <span>uit.</span></h2><p class="intro">Hazenstaartjes, gipskruid en pampas, in alle kleuren die je kunt bedenken. Wat je pakt, komt in je krans.</p></div>
+          <a class="foto foto--breed" href="assets/img/binnen/02156.webp" data-foto-groot><img src="assets/img/binnen/02156-klein.webp" srcset="assets/img/binnen/02156-klein.webp 1000w, assets/img/binnen/02156.webp 2000w" sizes="(max-width: 700px) 92vw, 36vw" width="2000" height="1333" loading="lazy" alt="Bakjes gipskruid in roze, geel, rood, groen en blauw"></a>
+          <a class="foto" href="assets/img/binnen/02123.webp" data-foto-groot><img src="assets/img/binnen/02123-klein.webp" srcset="assets/img/binnen/02123-klein.webp 700w, assets/img/binnen/02123.webp 1333w" sizes="(max-width: 700px) 46vw, 20vw" width="1333" height="2000" loading="lazy" alt="Handen kiezen paars gipskruid uit bakjes vol kleur"></a>
+        </div>
+        <div class="fotorij">
+          <a class="foto" href="assets/img/binnen/02100.webp" data-foto-groot><img src="assets/img/binnen/02100-klein.webp" srcset="assets/img/binnen/02100-klein.webp 700w, assets/img/binnen/02100.webp 1333w" sizes="(max-width: 700px) 46vw, 20vw" width="1333" height="2000" loading="lazy" alt="Hazenstaartjes in alle kleuren, in papieren puntzakken aan de houten wand"></a>
+          <a class="foto foto--breed" href="assets/img/binnen/02112.webp" data-foto-groot><img src="assets/img/binnen/02112-klein.webp" srcset="assets/img/binnen/02112-klein.webp 1000w, assets/img/binnen/02112.webp 2000w" sizes="(max-width: 700px) 92vw, 36vw" width="2000" height="1333" loading="lazy" alt="Een bosje met rood, blauw en paars wordt aan de ring gebonden"></a>
+          <a class="foto" href="assets/img/binnen/02125.webp" data-foto-groot><img src="assets/img/binnen/02125-klein.webp" srcset="assets/img/binnen/02125-klein.webp 700w, assets/img/binnen/02125.webp 1333w" sizes="(max-width: 700px) 46vw, 20vw" width="1333" height="2000" loading="lazy" alt="Handen zoeken naturel gipskruid uit een bakje"></a>
+          <a class="foto" href="assets/img/binnen/02150.webp" data-foto-groot><img src="assets/img/binnen/02150-klein.webp" srcset="assets/img/binnen/02150-klein.webp 700w, assets/img/binnen/02150.webp 1333w" sizes="(max-width: 700px) 46vw, 20vw" width="1333" height="2000" loading="lazy" alt="Een hand pakt oranje pluimen uit de bloemenwand"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wand wand--terra" aria-labelledby="werkbank-titel">
+      <div class="wand__binnen">
+        <div class="fotorij">
+          <a class="foto foto--breed" href="assets/img/binnen/02095.webp" data-foto-groot><img src="assets/img/binnen/02095-klein.webp" srcset="assets/img/binnen/02095-klein.webp 1000w, assets/img/binnen/02095.webp 2000w" sizes="(max-width: 700px) 92vw, 36vw" width="2000" height="1333" loading="lazy" alt="De werkbank met een groep deelnemers, een vaas grote uienbollen op de voorgrond"></a>
+          <a class="foto" href="assets/img/binnen/02043.webp" data-foto-groot><img src="assets/img/binnen/02043-klein.webp" srcset="assets/img/binnen/02043-klein.webp 700w, assets/img/binnen/02043.webp 1333w" sizes="(max-width: 700px) 46vw, 20vw" width="1333" height="2000" loading="lazy" alt="Drie deelnemers naast elkaar, verdiept in hun krans"></a>
+          <div class="fotorij__tekst toon"><h2 id="werkbank-titel">Samen aan de <span>werkbank.</span></h2><p class="intro">Iedereen maakt zijn eigen krans. Je kijkt bij elkaar af, geeft een takje door en bent zo anderhalf uur verder.</p></div>
+        </div>
+        <div class="fotorij">
+          <a class="foto" href="assets/img/binnen/02039.webp" data-foto-groot><img src="assets/img/binnen/02039-klein.webp" srcset="assets/img/binnen/02039-klein.webp 700w, assets/img/binnen/02039.webp 1333w" sizes="(max-width: 700px) 46vw, 20vw" width="1333" height="2000" loading="lazy" alt="Een deelneemster bindt takjes aan een gouden ring"></a>
+          <a class="foto" href="assets/img/binnen/02105.webp" data-foto-groot><img src="assets/img/binnen/02105-klein.webp" srcset="assets/img/binnen/02105-klein.webp 700w, assets/img/binnen/02105.webp 1333w" sizes="(max-width: 700px) 46vw, 20vw" width="1333" height="2000" loading="lazy" alt="Twee deelnemers kiezen samen grassen uit"></a>
+          <a class="foto foto--breed" href="assets/img/binnen/02074.webp" data-foto-groot><img src="assets/img/binnen/02074-klein.webp" srcset="assets/img/binnen/02074-klein.webp 1000w, assets/img/binnen/02074.webp 2000w" sizes="(max-width: 700px) 92vw, 36vw" width="2000" height="1333" loading="lazy" alt="Een deelneemster houdt een bosje pampas naast haar ring"></a>
+          <a class="foto" href="assets/img/binnen/02059.webp" data-foto-groot><img src="assets/img/binnen/02059-klein.webp" srcset="assets/img/binnen/02059-klein.webp 700w, assets/img/binnen/02059.webp 1333w" sizes="(max-width: 700px) 46vw, 20vw" width="1333" height="2000" loading="lazy" alt="Een deelneemster kijkt aandachtig naar haar krans, met lichtjes op de achtergrond"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wand" aria-labelledby="krans-titel">
+      <div class="wand__binnen">
+        <div class="wand__kop toon">
+          <h2 id="krans-titel">Geen twee zijn <span>hetzelfde.</span></h2>
+          <p class="intro">Zacht en naturel, of juist met rood en blauw. Elke krans past bij wie hem maakt.</p>
+        </div>
+        <div class="bogenrij">
+          <a class="foto foto--boog" href="assets/img/binnen/02070.webp" data-foto-groot><img src="assets/img/binnen/02070-klein.webp" srcset="assets/img/binnen/02070-klein.webp 700w, assets/img/binnen/02070.webp 1333w" sizes="(max-width: 700px) 44vw, 24vw" width="1333" height="2000" loading="lazy" alt="Pampas met rood en roze aan een gouden ring"></a>
+          <a class="foto foto--boog" href="assets/img/binnen/02163.webp" data-foto-groot><img src="assets/img/binnen/02163-klein.webp" srcset="assets/img/binnen/02163-klein.webp 700w, assets/img/binnen/02163.webp 1333w" sizes="(max-width: 700px) 44vw, 24vw" width="1333" height="2000" loading="lazy" alt="Een staande krans met een brandende kaars op een houten voet"><svg viewBox="0 0 1000 1500" fill="none" aria-hidden="true" data-tekening="toef"></svg></a>
+          <a class="foto foto--boog" href="assets/img/binnen/02085.webp" data-foto-groot><img src="assets/img/binnen/02085-klein.webp" srcset="assets/img/binnen/02085-klein.webp 700w, assets/img/binnen/02085.webp 1333w" sizes="(max-width: 700px) 44vw, 24vw" width="1333" height="2000" loading="lazy" alt="Een bosje pampas met rood, oranje en blauw in de hand"></a>
+          <a class="foto foto--boog" href="assets/img/binnen/02153.webp" data-foto-groot><img src="assets/img/binnen/02153-klein.webp" srcset="assets/img/binnen/02153-klein.webp 700w, assets/img/binnen/02153.webp 1333w" sizes="(max-width: 700px) 44vw, 24vw" width="1333" height="2000" loading="lazy" alt="Een krans in naturel tinten op een houten blokje"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wand wand--groen" aria-labelledby="atelier-titel">
+      <div class="wand__binnen">
+        <div class="wand__kop toon">
+          <h2 id="atelier-titel">Overal iets te <span>zien.</span></h2>
+          <p class="intro">Een vaas op de plank, lampions voor het raam. Je vindt ons aan de Sluiskolk 14 in Vroomshoop.</p>
+        </div>
+        <div class="kamer">
+          <a class="foto kamer__hoog" href="assets/img/binnen/02168.webp" data-foto-groot><img src="assets/img/binnen/02168-klein.webp" srcset="assets/img/binnen/02168-klein.webp 700w, assets/img/binnen/02168.webp 1333w" sizes="(max-width: 700px) 92vw, 30vw" width="1333" height="2000" loading="lazy" alt="Het atelier bij het raam, met iemand aan de werkbank"></a>
+          <div class="kamer__rest">
+            <div class="fotorij">
+          <a class="foto foto--breed" href="assets/img/binnen/02047.webp" data-foto-groot><img src="assets/img/binnen/02047-klein.webp" srcset="assets/img/binnen/02047-klein.webp 1000w, assets/img/binnen/02047.webp 2000w" sizes="(max-width: 700px) 92vw, 36vw" width="2000" height="1333" loading="lazy" alt="Vazen met droogbloemen en een krans op een plank voor de terracotta muur"></a>
+          <a class="foto" href="assets/img/binnen/02098.webp" data-foto-groot><img src="assets/img/binnen/02098-klein.webp" srcset="assets/img/binnen/02098-klein.webp 700w, assets/img/binnen/02098.webp 1333w" sizes="(max-width: 700px) 46vw, 20vw" width="1333" height="2000" loading="lazy" alt="Grote gedroogde uienbollen in een vaas"></a>
+        </div>
+            <div class="fotorij">
+          <a class="foto" href="assets/img/binnen/02107.webp" data-foto-groot><img src="assets/img/binnen/02107-klein.webp" srcset="assets/img/binnen/02107-klein.webp 700w, assets/img/binnen/02107.webp 1333w" sizes="(max-width: 700px) 46vw, 20vw" width="1333" height="2000" loading="lazy" alt="Blauwe kogeldistels in een vaas bij het raam"></a>
+          <a class="foto foto--breed" href="assets/img/binnen/02141.webp" data-foto-groot><img src="assets/img/binnen/02141-klein.webp" srcset="assets/img/binnen/02141-klein.webp 1000w, assets/img/binnen/02141.webp 2000w" sizes="(max-width: 700px) 92vw, 36vw" width="2000" height="1333" loading="lazy" alt="Vlaggetjes, lampions en papieren bollen voor het raam"></a>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Reserveren: de volle krans hangt aan een koord, met de uitnodiging erin en aan elke kant
+         twee ronde foto's. De krans wordt getekend in js/krans.js.
+         WP-velden: titel (het laatste woord krijgt de accentkleur), zin, knop (tekst; opent WhatsApp
+         met een vast bericht), link (tekst; belt het nummer). Galerij "sfeer" (precies 4 foto's met alt-tekst). -->
+    <section class="reserveer" id="reserveren" aria-labelledby="reserveer-titel">
+      <div class="reserveer__binnen">
+        <div class="reserveer__ring">
+          <svg viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+            <circle cx="500" cy="500" r="400" stroke="#c79c4b" stroke-width="7"/>
+            <g transform="rotate(48 500 500)" data-tekening="slot"></g>
+          </svg>
+          <h2 id="reserveer-titel">Schuif je <span>aan?</span></h2>
+          <div class="reserveer__acties">
+            <p class="intro">Stuur ons een appje of bel even. Je reservering is definitief zodra wij hem hebben bevestigd.</p>
+            <a class="btn" href="https://wa.me/31616435685?text=Hoi!%20Ik%20wil%20graag%20een%20workshop%20reserveren.%20Wanneer%20hebben%20jullie%20plek%3F" rel="noopener">Stuur een WhatsApp
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="reserveer__bel" href="tel:+31616435685">Bel 06 16435685</a>
+          </div>
+        </div>
+        <ul class="sfeer">
+          <li><img src="assets/img/binnen/02129-klein.webp" width="700" height="1050" loading="lazy" alt="Hazenstaartjes in grijs, bruin en geel aan de bloemenwand"></li>
+          <li><img src="assets/img/binnen/02088-klein.webp" width="700" height="1050" loading="lazy" alt="Een deelneemster werkt aan haar krans, van bovenaf gezien"></li>
+          <li><img src="assets/img/binnen/02071-klein.webp" width="700" height="1050" loading="lazy" alt="Een hand bij een krans, met de bloemenwand op de achtergrond"></li>
+          <li><img src="assets/img/binnen/02064-klein.webp" width="700" height="1050" loading="lazy" alt="Handen binden takjes samen voor de roze muur"></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Voet: het groene veld. De droogbloemen en grassen onderaan worden getekend in js/krans.js
+       en wuiven mee als je er met de muis doorheen gaat.
+       WP: logo, korte zin, adres en contact komen uit de site-instellingen, de links uit het menu. -->
+  <footer class="voet">
+    <div class="voet__binnen">
+      <div class="voet__merk">
+        <img src="assets/img/logo/logo-wit.png" width="613" height="87" loading="lazy" alt="vlas en gras">
+        <p>Creatieve workshops met droogbloemen en &#8209;grassen. <span>Maak je eigen creatie!</span></p>
+      </div>
+      <nav class="voet__blok" aria-label="Onderaan de pagina">
+        <h3>Bekijk</h3>
+        <a href="index.html#workshops">Workshops</a><br>
+        <a href="kinderfeestjes.html">Kinderfeestjes</a><br>
+        <a href="index.html#groepen">Met je groep</a><br>
+        <a href="fotos.html">Kijk binnen</a><br>
+        <a href="https://wa.me/31616435685?text=Hoi%21%20Ik%20wil%20graag%20meer%20weten%20over%20decoratie%20op%20maat." rel="noopener">Decoratie op maat</a>
+      </nav>
+      <address class="voet__blok">
+        <h3>Adres</h3>
+        Sluiskolk 14<br>Vroomshoop
+      </address>
+      <div class="voet__blok">
+        <h3>Contact</h3>
+        <a href="tel:+31616435685">06 16435685</a><br>
+        <a href="https://wa.me/31616435685" rel="noopener">WhatsApp</a><br>
+        <a href="https://www.instagram.com/vlas_en_gras/" rel="noopener">Instagram @vlas_en_gras</a>
+      </div>
+    </div>
+    <div class="voet__veld" aria-hidden="true"><canvas data-veld></canvas></div>
+    <p class="voet__klein">© vlas en gras</p>
+  </footer>
+
+  <a class="btn zweef" href="#reserveren">Reserveer</a>
+
+  <script src="js/krans.js?v=20261224g"></script>
+  <script src="js/main.js?v=20261224g"></script>
+  <script src="js/fotos.js?v=20261224g"></script>
+</body>
+</html>
