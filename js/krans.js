@@ -1,4 +1,4 @@
-/* vlas en gras: de krans in de hero
+/* vlas en gras: de getekende bloemen in de hero, secties 2 t/m 6 en de voet
    De foto's in de ring wisselen vanzelf. Bij elke foto groeit een getekende krans van
    droogbloemen (SVG) om de ring, in kleuren die bij die foto passen.
    Zonder JavaScript blijven de eerste foto, de ring en de tekst gewoon staan. */
@@ -185,7 +185,8 @@
     return [500 + Math.cos(a) * straal, 500 + Math.sin(a) * straal];
   };
 
-  const bouwKrans = (naam) => {
+  const VOL = { lang: [-60, 32], kort: [150, 19], hart: 5 };
+  const bouwKrans = (naam, maat = VOL) => {
     const soort = SOORTEN[naam];
     zaad = soort.zaad;
     let teller = 0;
@@ -207,15 +208,353 @@
         tak(TEKEN[vorm](L, kleur), graden, draai, R + tussen(-9, 12), deel);
       }
     };
-    waaier(150, 19, 1);
-    waaier(-60, 32, -1);
+    waaier(...maat.kort, 1);
+    waaier(...maat.lang, -1);
     const hart = soort.kleuren;
-    [[18, 40, 1], [66, 38, 2], [30, 50, 0], [54, 47, 1], [42, 62, 0]].forEach(([graden, r, i]) => {
+    [[18, 40, 1], [66, 38, 2], [30, 50, 0], [54, 47, 1], [42, 62, 0]].slice(-maat.hart).forEach(([graden, r, i]) => {
       const k = naam === 'naturel' && i === 0 ? POEDER : hart[i % hart.length];
       tak(strobloem(r, k), graden, tussen(0, 60), R + tussen(-16, 14), 0);
     });
     return uit;
   };
+
+  /* sectie 2: dezelfde krans, stap voor stap voller. De bloemen groeien als de draad langskomt. */
+  const GROEI = [
+    null,
+    { lang: [6, 7], kort: [74, 4], hart: 1 },
+    { lang: [-24, 18], kort: [108, 10], hart: 3 },
+    VOL,
+  ];
+  const groeiPlekken = [...document.querySelectorAll('[data-groei]')];
+  const groeiKijker = new IntersectionObserver((items) => {
+    items.forEach((item) => {
+      if (!item.isIntersecting) return;
+      groeiKijker.unobserve(item.target);
+      const baan = item.target.closest('[data-proces]');
+      baan.classList.add('is-begonnen');
+      const plek = item.target.querySelector('[data-groei]');
+      const maat = GROEI[Number(plek.dataset.groei)];
+      const naastElkaar = getComputedStyle(baan.querySelector('.proces__draad')).display !== 'none';
+      const wacht = rustig ? 0 : naastElkaar ? Number(plek.dataset.groei) * 650 : 150;
+      if (maat) setTimeout(() => { plek.innerHTML = bouwKrans('warm', maat); }, wacht);
+    });
+  }, { threshold: .35 });
+  groeiPlekken.forEach((plek) => groeiKijker.observe(plek.closest('.stap__ring')));
+
+  /* secties 3 t/m 6: een versiering per foto; bij de fotobogen is het tekenvlak 1000 x 1250 */
+  const GEEL = ['#a8970f', '#d9cc2c', '#f3ea7c'];
+  const zet = (x, y, draai, schaal, wacht, binnen) =>
+    `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(draai)}) scale(${schaal})"><g class="tak" style="--d:${Math.round(wacht)}ms">${binnen}</g></g>`;
+
+  /* een waaier van takken uit één punt, de langste achteraan, met strobloemen als hart */
+  const boeket = (start, x, y, midden, mix, kleuren) => {
+    zaad = start;
+    let uit = '';
+    const aantal = 22;
+    for (let i = 0; i < aantal; i++) {
+      const vorm = mix[i % mix.length];
+      const kleur = vorm === 'pluim' ? POEDER : kleuren[i % kleuren.length];
+      const spreiding = ((i * 7) % aantal) / (aantal - 1) - .5;
+      const L = 275 - 125 * (i / aantal) + tussen(-15, 15);
+      uit += zet(x, y, midden + spreiding * 145, 1.3, i * 35, TEKEN[vorm](L, kleur));
+    }
+    [[-68, 12, 46, 1], [64, 20, 42, 2], [0, 0, 66, 0]].forEach(([dx, dy, r, i]) => {
+      uit += zet(x + dx, y + dy, tussen(0, 60), 1, 800, strobloem(r, kleuren[i % kleuren.length]));
+    });
+    return uit;
+  };
+
+  const TEKENINGEN = {
+    /* sectie 6: de volle krans; de tekening is gedraaid, zodat het hart onderaan zit */
+    slot: () => bouwKrans('warm', { lang: [-52, 30], kort: [136, 30], hart: 5 }),
+    /* sectie 5: een licht boeket tussen de foto's (tekenvlak 1000 x 1700) */
+    samen: () => `<g transform="translate(-20 1500) scale(1.55)">${boeket(83, 0, 0, 0, ['pluim', 'gips', 'graan', 'pluim', 'staart', 'blad', 'gips'], [STRO, SOORTEN.paars.kleuren[1], POEDER])}</g>`,
+    /* sectie 4: driekwart krans, zodat de gouden ring zichtbaar blijft */
+    krans: () => bouwKrans('warm', { lang: [-22, 20], kort: [112, 11], hart: 3 }),
+    bos: () => boeket(71, 95, 1180, 16, ['pluim', 'staart', 'gips', 'graan', 'staart', 'blad', 'gips'], [SOORTEN.warm.kleuren[0], SOORTEN.bont.kleuren[1], SOORTEN.bont.kleuren[2]]),
+    stuk: () => boeket(29, 925, 1180, -4, ['pluim', 'blad', 'staart', 'pluim', 'gips', 'blad', 'graan'], [GEEL, POEDER, STRO]),
+    /* feestelijke toef boven op de boog: twee waaiers vanuit het midden, langs de ronding omlaag */
+    toef: () => {
+      zaad = 47;
+      const kleuren = [SOORTEN.bont.kleuren[1], SOORTEN.bont.kleuren[0], SOORTEN.warm.kleuren[0], SOORTEN.bont.kleuren[2]];
+      const mix = ['staart', 'gips', 'pluim', 'staart', 'blad', 'gips', 'graan'];
+      const opBoog = (graden, straal) => {
+        const h = graden * Math.PI / 180;
+        return [500 + Math.sin(h) * straal, 500 - Math.cos(h) * straal];
+      };
+      let uit = '';
+      const aantal = 28;
+      for (let i = 0; i < aantal; i++) {
+        const kant = i % 2 ? 1 : -1;
+        const deel = 1 - i / aantal;
+        const graden = kant * 40 * deel;
+        const vorm = mix[i % mix.length];
+        const kleur = vorm === 'pluim' ? POEDER : kleuren[i % kleuren.length];
+        const [x, y] = opBoog(graden, 498 + tussen(-8, 8));
+        const draai = graden + kant * (90 - tussen(-22, 38) - 30 * (1 - deel));
+        uit += zet(x, y, draai, 1.15, deel * 900, TEKEN[vorm](tussen(140, 195) * (1 - .2 * deel), kleur));
+      }
+      [[-11, 42, 1], [11, 44, 2], [0, 62, 0]].forEach(([graden, r, i]) => {
+        const [x, y] = opBoog(graden, 496);
+        uit += zet(x, y, tussen(0, 60), 1, 0, strobloem(r, kleuren[i]));
+      });
+      return uit;
+    },
+  };
+  const tekenKijker = new IntersectionObserver((items) => {
+    items.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      tekenKijker.unobserve(target);
+      const plek = target.matches('[data-tekening]') ? target : target.querySelector('[data-tekening]');
+      plek.innerHTML = TEKENINGEN[plek.dataset.tekening]();
+    });
+  }, { threshold: .3 });
+  /* let op de hele svg: een lege <g> heeft geen afmeting en komt dus nooit betrouwbaar in beeld */
+  document.querySelectorAll('[data-tekening]').forEach((plek) => tekenKijker.observe(plek.closest('svg')));
+
+  /* Voet: een veld van droogbloemen en grassen dat wuift als je er met de muis doorheen gaat.
+     Elke spriet is een veer: hij buigt mee met de beweging van de hand, wijkt een beetje opzij en
+     zwiept daarna uit tot hij stilstaat. Getekend op een canvas, zodat het vloeiend blijft: de
+     bloemen worden één keer als plaatje gemaakt en daarna alleen nog gebogen. Maten in tekeneenheden:
+     het veld is 320 hoog en 4200 breed, wat buiten het scherm valt wordt niet getekend. */
+  const maakVeld = async (doek) => {
+    const HOOG = 320;
+    const BREED = 4200;
+    const BEREIK = 230;
+    const PER_LAAG = 14;
+    const ctx = doek.getContext('2d');
+    zaad = 91;
+    const kleuren = [...SOORTEN.warm.kleuren, POEDER, STRO];
+    const lagen = [
+      [62, 235, 300, ['pluim', 'graan', 'pluim', 'staart', 'graan', 'lavendel', 'blad']],
+      [66, 165, 225, ['staart', 'graan', 'pluim', 'lavendel', 'gips', 'staart', 'graan']],
+      [70, 95, 150, ['staart', 'graan', 'lavendel', 'staart', 'graan']],
+    ];
+    const plaatjes = [];
+    const sprieten = [];
+    lagen.forEach(([aantal, laag, hoog, mix]) => {
+      const eerste = plaatjes.length;
+      for (let i = 0; i < PER_LAAG; i++) {
+        const vorm = mix[i % mix.length];
+        const kleur = vorm === 'pluim' && i % 3 ? POEDER : kleuren[Math.floor(kans() * kleuren.length)];
+        const L = tussen(laag, hoog);
+        const half = L * .5 + 20;
+        const top = L * 1.22 + 25;
+        plaatjes.push({ L, half, top, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n(-half)} ${n(-top)} ${n(half * 2)} ${n(top)}" fill="none">${TEKEN[vorm](L, kleur)}</svg>` });
+      }
+      let vorig = -1;
+      for (let i = 0; i < aantal; i++) {
+        let keuze = Math.floor(kans() * PER_LAAG);
+        if (keuze === vorig) keuze = (keuze + 1) % PER_LAAG;
+        vorig = keuze;
+        const p = plaatjes[eerste + keuze];
+        sprieten.push({
+          p, x: (i + tussen(.1, .9)) * BREED / aantal, spiegel: kans() < .5 ? -1 : 1, maat: tussen(.9, 1.06),
+          stand: tussen(-9, 9), hoek: 0, getekend: 0, snelheid: 0, veer: (8.6 - p.L / 85) * tussen(.88, 1.12), slap: .6 + p.L / 400,
+        });
+      }
+    });
+    await Promise.all(plaatjes.map((p) => {
+      p.bron = new Image();
+      p.bron.src = `data:image/svg+xml,${encodeURIComponent(p.svg)}`;
+      return p.bron.decode();
+    }));
+
+    let schaal = 1;
+    let puur = 1;
+    let breedte = 0;
+    let zichtbaar = [];
+    /* elke spriet in stukjes, strak om de tekening gesneden: lege pixels tekenen kost de meeste tijd */
+    const STUKJES = 9;
+    const snij = (p, beeldpunten) => {
+      const { vel, L, half, top } = p;
+      const px = vel.height / top;
+      const stuk = L * .6 / STUKJES;
+      return Array.from({ length: STUKJES + 1 }, (_, i) => {
+        const lengte = i === STUKJES ? top - stuk * i : stuk + 2.5;
+        const y0 = Math.max(0, Math.floor((top - stuk * i - lengte) * px));
+        const y1 = Math.min(vel.height, Math.ceil((top - stuk * i) * px));
+        let [links, rechts, boven] = [vel.width, 0, y1];
+        for (let y = y0; y < y1; y++) {
+          for (let x = 0; x < vel.width; x++) {
+            if (!beeldpunten[(y * vel.width + x) * 4 + 3]) continue;
+            if (x < links) links = x;
+            if (x > rechts) rechts = x;
+            if (y < boven) boven = y;
+          }
+        }
+        if (rechts < links) return null;
+        links = Math.max(0, links - 1);
+        const b = Math.min(vel.width, rechts + 2) - links;
+        const h = y1 - boven;
+        return [links, boven, b, h, links / px - half, boven / px - (top - stuk * i), b / px, h / px];
+      });
+    };
+    const passend = () => {
+      const { width, height } = doek.parentElement.getBoundingClientRect();
+      breedte = width;
+      schaal = Math.max(height / HOOG, width / BREED);
+      /* scherp op elk scherm, maar nooit breder dan 4400 pixels: dat houdt het vloeiend */
+      puur = schaal * Math.min(devicePixelRatio || 1, 2, 4400 / width);
+      const rand = doek.getBoundingClientRect();
+      doek.width = Math.round(rand.width * puur / schaal);
+      doek.height = Math.round(rand.height * puur / schaal);
+      plaatjes.forEach((p) => {
+        const vel = p.vel || (p.vel = document.createElement('canvas'));
+        vel.width = Math.ceil(p.half * 2 * puur);
+        vel.height = Math.ceil(p.top * puur);
+        const pen = vel.getContext('2d', { willReadFrequently: true });
+        pen.drawImage(p.bron, 0, 0, vel.width, vel.height);
+        p.stukken = snij(p, pen.getImageData(0, 0, vel.width, vel.height).data);
+      });
+      const helft = width / schaal / 2 + 160;
+      zichtbaar = sprieten.filter((s) => Math.abs(s.x - BREED / 2) < helft);
+    };
+
+    /* de steel buigt in stukjes, steeds iets verder; de bloem bovenaan blijft heel */
+    const teken = (s, groei) => {
+      const { vel, L, stukken } = s.p;
+      const m = s.maat * groei;
+      const basis = (s.stand + (1 - groei) * -20) * Math.PI / 180;
+      const bocht = s.hoek * Math.PI / 180;
+      const k = puur * m;
+      let x = (s.x - BREED / 2) * puur + doek.width / 2;
+      let y = doek.height + 4 * puur;
+      const stuk = L * .6 / STUKJES;
+      for (let i = 0; i <= STUKJES; i++) {
+        const h = basis + bocht * 1.25 * (i / STUKJES);
+        const c = Math.cos(h);
+        const z = Math.sin(h);
+        if (stukken[i]) {
+          ctx.setTransform(c * k * s.spiegel, z * k * s.spiegel, -z * k, c * k, x, y);
+          ctx.drawImage(vel, ...stukken[i]);
+        }
+        x += z * stuk * k;
+        y -= c * stuk * k;
+      }
+    };
+
+    const muis = { x: 0, y: 0 };
+    const hand = { x: 0, y: 0, vaart: 0 };
+    let binnen = false;
+    let kracht = 0;
+    let vorige = 0;
+    let bezig = false;
+    const begin = performance.now();
+    const groeiVan = (s, nu) => {
+      if (rustig) return 1;
+      const t = (nu - begin - Math.abs(s.x - BREED / 2) * .55) / 1000;
+      if (t <= 0) return 0;
+      return t >= 1 ? 1 : 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
+    };
+
+    /* alleen het deel van het veld dat beweegt wordt opnieuw getekend */
+    const REIK = 270;
+    let volgroeid = false;
+    const beeld = (nu, alles = !volgroeid) => {
+      let van = -Infinity;
+      let tot = Infinity;
+      if (!alles) {
+        const wuift = zichtbaar.filter((s) => Math.abs(s.hoek - s.getekend) > .02).map((s) => s.x);
+        if (!wuift.length) return;
+        van = Math.min(...wuift) - REIK;
+        tot = Math.max(...wuift) + REIK;
+      }
+      const naarPx = (x) => Math.round((x - BREED / 2) * puur + doek.width / 2);
+      const x0 = alles ? 0 : Math.max(0, naarPx(van));
+      const x1 = alles ? doek.width : Math.min(doek.width, naarPx(tot));
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.beginPath();
+      ctx.rect(x0, 0, x1 - x0, doek.height);
+      ctx.clip();
+      ctx.clearRect(x0, 0, x1 - x0, doek.height);
+      let klaar = true;
+      zichtbaar.forEach((s) => {
+        if (s.x < van - REIK || s.x > tot + REIK) return;
+        const g = volgroeid ? 1 : groeiVan(s, nu);
+        if (g !== 1) klaar = false;
+        if (s.x >= van && s.x <= tot) s.getekend = s.hoek;
+        if (g > .01) teken(s, g);
+      });
+      ctx.restore();
+      if (alles) volgroeid = klaar;
+    };
+
+    const reken = (dt) => {
+      /* de hand loopt soepel achter de muis aan, zodat ook een schokkerige muis vloeiend voelt */
+      const volg = 1 - Math.exp(-dt * 14);
+      const oud = hand.x;
+      hand.x += (muis.x - hand.x) * volg;
+      hand.y += (muis.y - hand.y) * volg;
+      hand.vaart += ((hand.x - oud) / dt - hand.vaart) * (1 - Math.exp(-dt * 12));
+      kracht += ((binnen ? 1 : 0) - kracht) * (1 - Math.exp(-dt * 8));
+      const mee = Math.tanh(hand.vaart / 1300) * 32;
+      let stil = kracht < .01 || Math.abs(hand.vaart) < 2;
+      zichtbaar.forEach((s) => {
+        const afstand = (s.x - hand.x) / BEREIK;
+        let doel = 0;
+        if (Math.abs(afstand) < 1) {
+          const nabij = (1 - afstand * afstand) ** 2;
+          /* boven de toppen voel je niets, tussen de sprieten het meest */
+          const diepte = Math.min(1, Math.max(0, (s.p.L + 70 - hand.y) / 110));
+          doel = kracht * diepte * nabij * s.slap * (mee + afstand * 36);
+        }
+        s.snelheid += ((doel - s.hoek) * s.veer * s.veer - s.snelheid * s.veer * .5) * dt;
+        s.hoek += s.snelheid * dt;
+        if (Math.abs(s.snelheid) > .15 || Math.abs(doel - s.hoek) > .05) stil = false;
+      });
+      return stil;
+    };
+
+    const stap = (nu) => {
+      const dt = Math.min(Math.max(nu - vorige, 1) / 1000, .05);
+      vorige = nu;
+      const delen = Math.ceil(dt * 120);
+      let stil = true;
+      for (let i = 0; i < delen; i++) stil = reken(dt / delen);
+      beeld(nu);
+      bezig = !(stil && volgroeid);
+      if (bezig) requestAnimationFrame(stap);
+    };
+    const start = () => {
+      if (bezig) return;
+      bezig = true;
+      vorige = performance.now();
+      requestAnimationFrame(stap);
+    };
+
+    passend();
+    start();
+    new ResizeObserver(() => {
+      if (doek.parentElement.clientWidth === Math.round(breedte)) return;
+      passend();
+      beeld(performance.now(), true);
+    }).observe(doek.parentElement);
+    if (rustig) return;
+
+    const voet = doek.closest('footer');
+    voet.addEventListener('pointermove', (e) => {
+      const rand = doek.getBoundingClientRect();
+      muis.x = (e.clientX - rand.left - rand.width / 2) / schaal + BREED / 2;
+      muis.y = (rand.bottom - e.clientY) / schaal;
+      if (!binnen) {
+        binnen = true;
+        if (kracht < .05) { hand.x = muis.x; hand.y = muis.y; hand.vaart = 0; }
+      }
+      if (muis.y < HOOG + 120) start();
+    }, { passive: true });
+    ['pointerleave', 'pointercancel'].forEach((soort) => voet.addEventListener(soort, () => { binnen = false; }));
+  };
+  const veldDoek = document.querySelector('[data-veld]');
+  if (veldDoek) {
+    const veldKijker = new IntersectionObserver(([item]) => {
+      if (!item.isIntersecting) return;
+      veldKijker.disconnect();
+      maakVeld(veldDoek);
+    }, { threshold: .3 });
+    veldKijker.observe(veldDoek.parentElement);
+  }
 
   const cache = {};
   const plaats = (naam) => {

@@ -26,7 +26,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/krans-paars-1300.webp" type="image/webp"
         imagesrcset="assets/img/krans-paars-760.webp 760w, assets/img/krans-paars-1300.webp 1300w" imagesizes="(max-width: 1040px) 92vw, 48vw">
-  <link rel="stylesheet" href="css/style.css?v=20261223f">
+  <link rel="stylesheet" href="css/style.css?v=20261224c">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -171,11 +171,11 @@
       </button>
     </section>
 
-    <!-- 2. Zo gaat het: van lege ring tot krans in vier stappen, verbonden door één fijne
-         messing binddraad en vier groeiende krans-emblemen. Stap 4 sluit af in het warme zand-
-         en boogmotief uit de hero.
+    <!-- 2. Zo gaat het: vier ronde foto's aan één messing draad. De ring uit de hero begint hier
+         kaal en krijgt bij elke stap meer bloemen, tot hij bij stap vier een volle krans is.
+         De bloemen worden getekend in js/krans.js (data-groei = hoe ver de krans is, 0 t/m 3).
          WP-velden: titel (laatste woord in accentkleur), intro, korte noot. Herhaler "stappen"
-         (4): foto (met alt-tekst), label, titel, tekst. -->
+         (precies 4): foto (met alt-tekst), titel, tekst. -->
     <section class="proces" id="zo-gaat-het" aria-labelledby="lijn-titel">
       <div class="proces__kop toon">
         <h2 id="lijn-titel">Van lege ring tot <span>krans.</span></h2>
@@ -186,127 +186,72 @@
       </div>
 
       <div class="proces__baan" data-proces>
-        <div class="proces__spoor" aria-hidden="true">
-          <span class="proces__draad"></span>
-        </div>
+        <svg class="proces__draad" viewBox="0 0 1000 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d="M0 78C60 100 110 20 190 50S330 92 400 50S560 8 640 50S800 88 850 50" vector-effect="non-scaling-stroke"/>
+        </svg>
 
         <ol class="proces__rij">
-          <li class="stap toon" data-stap="0">
-            <div class="stap__kroon" aria-hidden="true">
-              <span class="stap__embleem">
-                <!-- 1. De lege ring -->
-                <svg viewBox="0 0 52 52" fill="none">
-                  <circle cx="26" cy="26" r="15.5" stroke="#b6893a" stroke-width="1.6"/>
-                </svg>
-              </span>
+          <li class="stap">
+            <div class="stap__ring">
+              <img src="assets/img/groei-1.webp" width="800" height="800" loading="lazy" alt="Een lege gouden ring aan de houten wand, met droogbloemen eronder">
+              <svg viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+                <circle cx="500" cy="500" r="400" stroke="#c79c4b" stroke-width="13"/>
+                <g data-groei="0"></g>
+              </svg>
             </div>
-            <article class="stap__kaart">
-              <figure class="stap__beeld">
-                <img src="assets/img/ring-0.webp" width="827" height="827" loading="lazy" alt="Twee lege gouden ringen aan de houten wand">
-              </figure>
-              <div class="stap__inhoud">
-                <p class="stap__label"><span>01</span> De lege ring</p>
-                <h3>Je begint met een lege ring.</h3>
-                <p>Dertig centimeter, in goud, zilver of zwart. Meer is het nog niet. Dat komt goed.</p>
-              </div>
-            </article>
+            <div class="stap__tekst">
+              <h3>Je begint met een lege ring.</h3>
+              <p>Dertig centimeter, in goud, zilver of zwart. Meer is het nog niet. Dat komt goed.</p>
+            </div>
           </li>
-
-          <li class="stap toon" data-stap="1">
-            <div class="stap__kroon" aria-hidden="true">
-              <span class="stap__embleem">
-                <!-- 2. Eerste droogbloem-knopjes op de ring -->
-                <svg viewBox="0 0 52 52" fill="none">
-                  <circle cx="26" cy="26" r="15.5" stroke="#b6893a" stroke-width="1.6"/>
-                  <path d="M12.5 33.5C10.5 29.5 10.2 25 11.4 20.8" stroke="#56664f" stroke-width="1.5" stroke-linecap="round"/>
-                  <path d="M11.3 29.5C8.6 28.8 7 27.3 6.2 25.5" stroke="#c4613f" stroke-width="1.2" stroke-linecap="round"/>
-                  <circle cx="6.2" cy="24.8" r="2" fill="#c4613f"/>
-                  <circle cx="11.5" cy="19.8" r="1.9" fill="#56664f"/>
-                  <circle cx="14.2" cy="34.4" r="1.7" fill="#d8b567"/>
-                </svg>
-              </span>
+          <li class="stap">
+            <div class="stap__ring">
+              <img src="assets/img/groei-2.webp" width="900" height="900" loading="lazy" alt="Een hand kiest oranje droogbloemen uit een papieren puntzak aan de bloemenwand">
+              <svg viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+                <circle cx="500" cy="500" r="400" stroke="#c79c4b" stroke-width="11"/>
+                <g data-groei="1"></g>
+              </svg>
             </div>
-            <article class="stap__kaart">
-              <figure class="stap__beeld">
-                <img src="assets/img/ring-1.webp" width="900" height="900" loading="lazy" alt="Handen kiezen gekleurde droogbloemen uit de bakken">
-              </figure>
-              <div class="stap__inhoud">
-                <p class="stap__label"><span>02</span> Bloemen kiezen</p>
-                <h3>Je kiest wat je mooi vindt.</h3>
-                <p>We beginnen met koffie of thee en iets lekkers. Daarna kies je zelf je droogbloemen en grassen.</p>
-              </div>
-            </article>
+            <div class="stap__tekst">
+              <h3>Je kiest wat je mooi vindt.</h3>
+              <p>We beginnen met koffie of thee en iets lekkers. Daarna kies je zelf je droogbloemen en grassen.</p>
+            </div>
           </li>
-
-          <li class="stap toon" data-stap="2">
-            <div class="stap__kroon" aria-hidden="true">
-              <span class="stap__embleem">
-                <!-- 3. Half gebonden krans met pluimen en gouddraad -->
-                <svg viewBox="0 0 52 52" fill="none">
-                  <circle cx="26" cy="26" r="15.5" stroke="#b6893a" stroke-width="1.6"/>
-                  <path d="M15.8 37.6C10.5 32.8 9.2 24.4 12.6 17.5C14.8 13 19 10.6 23.6 10.2" stroke="#c4613f" stroke-width="1.6" stroke-linecap="round"/>
-                  <path d="M11.6 27C8 25.8 6.2 23.6 5.5 21" stroke="#56664f" stroke-width="1.25" stroke-linecap="round"/>
-                  <path d="M12.5 20.5C9.6 18.2 8.4 15.6 8.5 12.8" stroke="#b6893a" stroke-width="1.2" stroke-linecap="round"/>
-                  <path d="M16.2 14.8C15 11.8 15 9.2 16 6.8" stroke="#c4613f" stroke-width="1.2" stroke-linecap="round"/>
-                  <circle cx="5.5" cy="20.4" r="1.9" fill="#56664f"/>
-                  <circle cx="8.7" cy="12.2" r="2" fill="#d8b567"/>
-                  <circle cx="16.2" cy="6.4" r="1.9" fill="#c4613f"/>
-                  <circle cx="14.2" cy="36.2" r="1.8" fill="#56664f"/>
-                </svg>
-              </span>
+          <li class="stap">
+            <div class="stap__ring">
+              <img src="assets/img/groei-3.webp" width="1000" height="1000" loading="lazy" alt="Handen binden pampaspluimen aan een gouden ring op de werkbank">
+              <svg viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+                <circle cx="500" cy="500" r="400" stroke="#c79c4b" stroke-width="9"/>
+                <g data-groei="2"></g>
+              </svg>
             </div>
-            <article class="stap__kaart">
-              <figure class="stap__beeld">
-                <img src="assets/img/ring-2.webp" width="900" height="900" loading="lazy" alt="Een hand bindt een pluim aan een gouden ring op een houten voet">
-              </figure>
-              <div class="stap__inhoud">
-                <p class="stap__label"><span>03</span> Krans binden</p>
-                <h3>Bos voor bos bind je het vast.</h3>
-                <p>Stap voor stap bind je alles aan de ring. Wij helpen je op weg, ervaring is niet nodig.</p>
-              </div>
-            </article>
+            <div class="stap__tekst">
+              <h3>Bos voor bos bind je het vast.</h3>
+              <p>Stap voor stap bind je alles aan de ring. Wij helpen je op weg, ervaring is niet nodig.</p>
+            </div>
           </li>
-
-          <li class="stap stap--slot toon" data-stap="3">
-            <div class="stap__kroon" aria-hidden="true">
-              <span class="stap__embleem">
-                <!-- 4. Afgewerkte krans op een houten voet -->
-                <svg viewBox="0 0 52 52" fill="none">
-                  <path d="M14.5 42.5H37.5" stroke="#5a4a40" stroke-width="2.2" stroke-linecap="round"/>
-                  <circle cx="26" cy="25.5" r="15" stroke="#b6893a" stroke-width="1.6"/>
-                  <path d="M16.2 36.8C10.8 32 9.4 23.6 12.8 16.8C15.5 11.4 21 8.8 27.2 9.6" stroke="#c4613f" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M11.6 28.5C7.6 27.6 5.5 25.5 4.6 22.8" stroke="#56664f" stroke-width="1.3" stroke-linecap="round"/>
-                  <path d="M11.8 21.2C8.4 19 6.8 16.2 6.8 13" stroke="#b6893a" stroke-width="1.25" stroke-linecap="round"/>
-                  <path d="M15.4 14.6C13.6 11.4 13.4 8.4 14.5 5.6" stroke="#c4613f" stroke-width="1.25" stroke-linecap="round"/>
-                  <path d="M21 10.6C21.2 7.5 22.4 5.2 24.4 3.8" stroke="#56664f" stroke-width="1.2" stroke-linecap="round"/>
-                  <circle cx="4.6" cy="22.2" r="2" fill="#56664f"/>
-                  <circle cx="6.8" cy="12.4" r="2.1" fill="#d8b567"/>
-                  <circle cx="14.7" cy="5.2" r="2.1" fill="#c4613f"/>
-                  <circle cx="24.8" cy="3.7" r="1.8" fill="#56664f"/>
-                  <circle cx="28.6" cy="9.9" r="1.9" fill="#c4613f"/>
-                  <circle cx="15" cy="35.8" r="1.9" fill="#d8b567"/>
-                </svg>
-              </span>
+          <li class="stap">
+            <div class="stap__ring">
+              <img src="assets/img/groei-4.webp" width="930" height="930" loading="lazy" alt="Een afgemaakte droogbloemenkrans op een gebogen houten voet bij het raam">
+              <svg viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+                <circle cx="500" cy="500" r="400" stroke="#c79c4b" stroke-width="8"/>
+                <g data-groei="3"></g>
+              </svg>
             </div>
-            <article class="stap__kaart">
-              <figure class="stap__beeld">
-                <img src="assets/img/stap-klaar.webp" width="800" height="1000" loading="lazy" alt="Een afgemaakte droogbloemenkrans met warme pampas en pluimen op een gebogen houten voet bij het raam">
-              </figure>
-              <div class="stap__inhoud">
-                <p class="stap__label"><span>04</span> Mee naar huis</p>
-                <h3>En dan is hij van jou.</h3>
-                <p>Staand op een houten voet of hangend aan een koord. Iets moois voor in huis, of om weg te geven.</p>
-              </div>
-            </article>
+            <div class="stap__tekst">
+              <h3>En dan is hij van jou.</h3>
+              <p>Staand op een houten voet of hangend aan een koord. Iets moois voor in huis, of om weg te geven.</p>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 3. Wat kom jij doen? De donkere atelierband met drie stapeltjes katoenwitte en
-         zandkleurige polaroids. Zelfde redactionele kopopbouw als sectie 2.
+    <!-- 3. Wat kom jij doen? De groene wand uit de hero met drie grote fotobogen. Elke boog heeft
+         een eigen getekende versiering (js/krans.js, data-tekening): "bos" (bont bosje bloemen),
+         "toef" (feestelijke bloemen boven op de boog) of "stuk" (pampas, eucalyptus en geel).
          WP-velden: titel (laatste woord in accentkleur), intro, korte noot. Herhaler "aanbod"
-         (2 tot 4): foto vooraan en foto erachter (elk met alt-tekst), titel, tekst, linktekst,
+         (3): foto (staand, met alt-tekst), versiering (keuze), titel, tekst, linktekst,
          link (een sectie op de pagina of een WhatsApp-bericht). -->
     <section class="maken" id="workshops" aria-labelledby="maken-titel">
       <div class="maken__binnen">
@@ -320,116 +265,58 @@
 
         <ul class="maken__rij">
           <li class="toon">
-            <a class="pola" href="#droogbloemenkrans">
-              <div class="pola__stapel">
-                <div class="pola__achter" aria-hidden="true">
-                  <img src="assets/img/maken-workshop-2.webp" width="800" height="800" loading="lazy" alt="">
-                </div>
-                <div class="pola__voor">
-                  <div class="pola__beeld">
-                    <img src="assets/img/aanbod-workshop.webp" width="1000" height="1000" loading="lazy" alt="Handen schikken een kleurrijk bosje pampas en droogbloemen aan een gouden ring op de werkbank">
-                  </div>
-                  <div class="pola__titel">
-                    <span class="pola__nr" aria-hidden="true">01</span>
-                    <h3>Een workshop volgen</h3>
-                  </div>
-                </div>
-              </div>
-              <div class="pola__onder">
-                <p>Maak een droogbloemenkrans of een wandhanger met kralen. De krans vanaf €&nbsp;44,50 per persoon.</p>
-                <span class="pola__meer">
-                  <span>Bekijk de workshop</span>
-                  <span class="pola__pijl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-                </span>
-              </div>
+            <a class="poort" href="#droogbloemenkrans">
+              <span class="poort__boog">
+                <span class="poort__foto"><img src="assets/img/maken-workshop.webp" width="1000" height="1250" loading="lazy" alt="Een hand houdt een kleurrijk bosje pampas en droogbloemen tegen een gouden ring op de werkbank"></span>
+                <svg viewBox="0 0 1000 1250" fill="none" aria-hidden="true" data-tekening="bos"></svg>
+              </span>
+              <h3>Een workshop volgen</h3>
+              <p>Maak een droogbloemenkrans of een wandhanger met kralen. De krans vanaf €&nbsp;44,50 per persoon.</p>
+              <span class="poort__meer">Bekijk de workshop <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </li>
-
           <li class="toon">
-            <a class="pola" rel="noopener" href="https://wa.me/31616435685?text=Hoi%21%20Ik%20wil%20graag%20meer%20weten%20over%20een%20kinderfeestje%20bij%20vlas%20en%20gras.">
-              <div class="pola__stapel">
-                <div class="pola__achter" aria-hidden="true">
-                  <img src="assets/img/maken-feest-2.webp" width="800" height="800" loading="lazy" alt="">
-                </div>
-                <div class="pola__voor">
-                  <div class="pola__beeld">
-                    <img src="assets/img/maken-feest.webp" width="1000" height="1250" loading="lazy" alt="Vlaggetjes, lampions en een vaas met pampaspluimen in de workshopruimte">
-                  </div>
-                  <div class="pola__titel">
-                    <span class="pola__nr" aria-hidden="true">02</span>
-                    <h3>Een kinderfeestje vieren</h3>
-                  </div>
-                </div>
-              </div>
-              <div class="pola__onder">
-                <p>Vanaf 6 jaar. De kinderen gaan schilderen, maken een wandhanger met kralen of doen diamond painting.</p>
-                <span class="pola__meer">
-                  <span>Vraag naar een feestje</span>
-                  <span class="pola__pijl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-                </span>
-              </div>
+            <a class="poort" rel="noopener" href="https://wa.me/31616435685?text=Hoi%21%20Ik%20wil%20graag%20meer%20weten%20over%20een%20kinderfeestje%20bij%20vlas%20en%20gras.">
+              <span class="poort__boog">
+                <span class="poort__foto"><img src="assets/img/maken-feest.webp" width="1000" height="1250" loading="lazy" alt="Vlaggetjes, lampions en een vaas met pampaspluimen in de workshopruimte"></span>
+                <svg viewBox="0 0 1000 1250" fill="none" aria-hidden="true" data-tekening="toef"></svg>
+              </span>
+              <h3>Een kinderfeestje vieren</h3>
+              <p>Vanaf 6 jaar. De kinderen gaan schilderen, maken een wandhanger met kralen of doen diamond painting.</p>
+              <span class="poort__meer">Vraag naar een feestje <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </li>
-
           <li class="toon">
-            <a class="pola" rel="noopener" href="https://wa.me/31616435685?text=Hoi%21%20Ik%20wil%20graag%20meer%20weten%20over%20decoratie%20op%20maat.">
-              <div class="pola__stapel">
-                <div class="pola__achter" aria-hidden="true">
-                  <img src="assets/img/maken-opmaat-2.webp" width="800" height="800" loading="lazy" alt="">
-                </div>
-                <div class="pola__voor">
-                  <div class="pola__beeld">
-                    <img src="assets/img/maken-opmaat.webp" width="1000" height="1250" loading="lazy" alt="Een bloemstuk op maat met pampas, eucalyptus en gele pluimen op een houten boog">
-                  </div>
-                  <div class="pola__titel">
-                    <span class="pola__nr" aria-hidden="true">03</span>
-                    <h3>Iets laten maken</h3>
-                  </div>
-                </div>
-              </div>
-              <div class="pola__onder">
-                <p>Liever kant-en-klaar? Wij maken decoratie op maat, in jouw kleuren en jouw stijl.</p>
-                <span class="pola__meer">
-                  <span>Stuur een appje</span>
-                  <span class="pola__pijl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-                </span>
-              </div>
+            <a class="poort" rel="noopener" href="https://wa.me/31616435685?text=Hoi%21%20Ik%20wil%20graag%20meer%20weten%20over%20decoratie%20op%20maat.">
+              <span class="poort__boog">
+                <span class="poort__foto"><img src="assets/img/maken-opmaat.webp" width="1000" height="1250" loading="lazy" alt="Een bloemstuk op maat met pampas, eucalyptus en gele pluimen op een houten boog"></span>
+                <svg viewBox="0 0 1000 1250" fill="none" aria-hidden="true" data-tekening="stuk"></svg>
+              </span>
+              <h3>Iets laten maken</h3>
+              <p>Liever kant-en-klaar? Wij maken decoratie op maat, in jouw kleuren en jouw stijl.</p>
+              <span class="poort__meer">Stuur een appje <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 4. De kransworkshop: atelier-overzicht op licht crème met warm zandvlak, boogportret,
-         concentrische metalen ringboog en een rustige redactionele specificatielijst.
-         WP-velden: titel (laatste woord in accentkleur), intro, prijs, duur/groep,
-         knop (tekst, link), grote foto, kleine foto (elk met alt-tekst). -->
-    <section class="aanbod" id="droogbloemenkrans" aria-labelledby="aanbod-titel" data-aanbod data-ring="goud">
+    <!-- 4. De kransworkshop: grote werkbankfoto die links het scherm in loopt, met daarop een
+         getekende krans (js/krans.js) om een ronde foto.
+         WP-velden: titel (laatste woord in accentkleur), intro, prijs, duur/groep, krans, ringkleur,
+         knop (tekst, link), grote foto, ronde foto (elk met alt-tekst). -->
+    <section class="aanbod" id="droogbloemenkrans" aria-labelledby="aanbod-titel">
       <div class="aanbod__binnen">
-        <div class="aanbod__podium toon">
-          <div class="aanbod__vlak" aria-hidden="true"></div>
-
-          <figure class="aanbod__hoofd">
-            <div class="aanbod__kader">
-              <img src="assets/img/aanbod-1.webp" width="1600" height="1066" loading="lazy"
-                   alt="Een krans van pampas en droogbloemen aan een gouden ring, staand op een houten voet op de werkbank">
-            </div>
-          </figure>
-
-          <p class="aanbod__bijschrift" aria-live="polite">
-            <span class="aanbod__ring-stip" aria-hidden="true"></span>
-            <span>Ring van 30 cm in <strong data-ring-naam>goud</strong> — staand of hangend</span>
-          </p>
-
-          <div class="aanbod__boog-wrap">
-            <!-- exact concentrische metalen ringboog om het 3:4-boogportret (middelpunt 210,210; r=164) -->
-            <svg class="aanbod__ring-svg" viewBox="0 0 420 520" fill="none" aria-hidden="true">
-              <path class="aanbod__ring-boog" d="M88.1 100.3A164 164 0 0 1 359.8 276.7" stroke-width="2.1" stroke-linecap="round"/>
+        <div class="aanbod__beeld">
+          <img class="aanbod__groot" src="assets/img/eigen-krans.webp" width="2000" height="1333" loading="lazy"
+               alt="Een krans van pampas en droogbloemen aan een gouden ring, staand op een houten voet op de werkbank">
+          <div class="aanbod__ring">
+            <img src="assets/img/eigen-krans-maken.webp" width="900" height="900" loading="lazy"
+                 alt="Een deelnemer werkt aan de werkbank bij het raam aan een krans van pampas en grassen">
+            <svg viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+              <circle cx="500" cy="500" r="400" stroke-width="15"/>
+              <g data-tekening="krans"></g>
             </svg>
-            <figure class="aanbod__boog">
-              <img src="assets/img/workshop-raam-900.webp" width="900" height="1350" loading="lazy"
-                   alt="Een deelnemer werkt aan de werkbank bij het raam aan haar krans van pampas en grassen">
-            </figure>
           </div>
         </div>
 
@@ -446,21 +333,13 @@
               <dt>Duur &amp; groep</dt>
               <dd>Anderhalf uur · 2 t/m 8 personen</dd>
             </div>
-            <div class="aanbod__feit aanbod__feit--ring">
-              <dt>Ring (30 cm)</dt>
-              <dd>
-                <div class="ring-keuze" role="group" aria-label="Kies een ringkleur om voor te bekijken">
-                  <button class="ring-optie is-gekozen" type="button" data-ring-kies="goud" aria-pressed="true">
-                    <span class="ring-optie__staal ring-optie__staal--goud" aria-hidden="true"></span>Goud
-                  </button>
-                  <button class="ring-optie" type="button" data-ring-kies="zilver" aria-pressed="false">
-                    <span class="ring-optie__staal ring-optie__staal--zilver" aria-hidden="true"></span>Zilver
-                  </button>
-                  <button class="ring-optie" type="button" data-ring-kies="zwart" aria-pressed="false">
-                    <span class="ring-optie__staal ring-optie__staal--zwart" aria-hidden="true"></span>Zwart
-                  </button>
-                </div>
-              </dd>
+            <div class="aanbod__feit">
+              <dt>Jouw krans</dt>
+              <dd>30 cm, staand of hangend</dd>
+            </div>
+            <div class="aanbod__feit">
+              <dt>Ringkleur</dt>
+              <dd>Goud, zilver of zwart</dd>
             </div>
           </dl>
 
@@ -474,11 +353,12 @@
       </div>
     </section>
 
-    <!-- 5. Met je groep: het groene vlak.
+    <!-- 5. Met je groep: de terracotta wand, met drie langwerpige foto's naast elkaar, zoals je aan
+         tafel zit. Het getekende boeket ertussen komt uit js/krans.js.
          WP-velden: titel (vast begin en een lijst wisselende woorden), intro, vette regel,
-         knop (tekst, link), grote foto, kleine foto (elk met alt-tekst). -->
+         knop (tekst, link), drie staande foto's (elk met alt-tekst). -->
     <section class="samen" id="groepen" aria-labelledby="samen-titel">
-      <div class="samen__vlak">
+      <div class="samen__binnen">
         <div class="samen__tekst toon">
           <h2 id="samen-titel" aria-label="Leuker met vriendinnen, familie of collega's.">
             <span aria-hidden="true">Leuker met
@@ -495,46 +375,62 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
-        <div class="samen__fotos toon">
-          <img class="samen__groot" src="assets/img/samen-1.webp" width="1600" height="1066" loading="lazy" alt="Een groep zit naast elkaar aan de lange werkbank en werkt aan hun kransen">
-          <img class="samen__klein" src="assets/img/samen-2.webp" width="800" height="1200" loading="lazy" alt="Drie deelnemers naast elkaar, geconcentreerd bezig met hun krans">
+        <div class="samen__fotos">
+          <div><img src="assets/img/groep-1.webp" width="900" height="1530" loading="lazy" alt="Twee deelnemers zitten naast elkaar en kiezen takjes voor hun krans"></div>
+          <div>
+            <img src="assets/img/groep-2.webp" width="900" height="1530" loading="lazy" alt="Drie deelnemers naast elkaar, geconcentreerd bezig met hun krans">
+            <svg viewBox="0 0 1000 1700" fill="none" aria-hidden="true" data-tekening="samen"></svg>
+          </div>
+          <div><img src="assets/img/groep-3.webp" width="900" height="1530" loading="lazy" alt="Een deelnemer bindt pampaspluimen samen aan de werkbank, met lichtjes op de achtergrond"></div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Reserveren: geen kleurvlak meer. Kop, zin en twee knoppen op de lichte achtergrond,
-         met daaronder een strook foto's over de volle breedte die aansluit op de voet.
-         WP-velden: titel (het laatste woord krijgt de accentkleur), zin, knop 1 (tekst; opent WhatsApp
-         met een vast bericht), knop 2 (tekst; belt het nummer). Galerij "sfeer" (4 tot 8 foto's met alt-tekst). -->
+    <!-- 6. Reserveren: de volle krans hangt aan een koord, met de uitnodiging erin en aan elke kant
+         twee ronde foto's. De krans wordt getekend in js/krans.js.
+         WP-velden: titel (het laatste woord krijgt de accentkleur), zin, knop (tekst; opent WhatsApp
+         met een vast bericht), link (tekst; belt het nummer). Galerij "sfeer" (precies 4 foto's met alt-tekst). -->
     <section class="reserveer" id="reserveren" aria-labelledby="reserveer-titel">
-      <div class="reserveer__binnen toon">
-        <h2 id="reserveer-titel">Zien we jou <span>snel?</span></h2>
-        <p class="intro">Stuur ons een appje of bel even. Je reservering is definitief zodra wij hem hebben bevestigd.</p>
-        <div class="knoppen">
-          <a class="btn" href="https://wa.me/31616435685?text=Hoi!%20Ik%20wil%20graag%20een%20workshop%20reserveren.%20Wanneer%20hebben%20jullie%20plek%3F" rel="noopener">Stuur een WhatsApp
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn--lijn" href="tel:+31616435685">Bel 06 16435685</a>
+      <div class="reserveer__binnen">
+        <div class="reserveer__ring">
+          <svg viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+            <circle cx="500" cy="500" r="400" stroke="#c79c4b" stroke-width="7"/>
+            <g transform="rotate(48 500 500)" data-tekening="slot"></g>
+          </svg>
+          <h2 id="reserveer-titel">Zien we jou <span>snel?</span></h2>
+          <div class="reserveer__acties">
+            <p class="intro">Stuur ons een appje of bel even. Je reservering is definitief zodra wij hem hebben bevestigd.</p>
+            <a class="btn" href="https://wa.me/31616435685?text=Hoi!%20Ik%20wil%20graag%20een%20workshop%20reserveren.%20Wanneer%20hebben%20jullie%20plek%3F" rel="noopener">Stuur een WhatsApp
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="reserveer__bel" href="tel:+31616435685">Bel 06 16435685</a>
+          </div>
         </div>
+        <ul class="sfeer">
+          <li><img src="assets/img/sfeer-1.webp" width="800" height="1000" loading="lazy" alt="Bakken met gekleurde droogbloemen in roze, rood, groen en blauw"></li>
+          <li><img src="assets/img/sfeer-3.webp" width="800" height="1000" loading="lazy" alt="De workshopruimte met de bloemenwand en de groene muur"></li>
+          <li><img src="assets/img/sfeer-2.webp" width="800" height="1000" loading="lazy" alt="Een glazen vaas met droogbloemen op een plank voor de terracotta muur"></li>
+          <li><img src="assets/img/sfeer-5.webp" width="800" height="1000" loading="lazy" alt="Blauwe kogeldistels in een vaas bij het raam"></li>
+        </ul>
       </div>
-      <ul class="sfeer toon">
-        <li><img src="assets/img/sfeer-1.webp" width="800" height="1000" loading="lazy" alt="Bakken met gekleurde droogbloemen in roze, rood, groen en blauw"></li>
-        <li><img src="assets/img/sfeer-2.webp" width="800" height="1000" loading="lazy" alt="Een glazen vaas met droogbloemen op een plank voor de terracotta muur"></li>
-        <li><img src="assets/img/sfeer-3.webp" width="800" height="1000" loading="lazy" alt="De workshopruimte met de bloemenwand en de groene muur"></li>
-        <li><img src="assets/img/sfeer-4.webp" width="800" height="1000" loading="lazy" alt="Lichtjes en gedroogde bloemschermen voor de donkergroene wand"></li>
-        <li><img src="assets/img/sfeer-5.webp" width="800" height="1000" loading="lazy" alt="Blauwe kogeldistels in een vaas bij het raam"></li>
-        <li><img src="assets/img/sfeer-6.webp" width="800" height="1000" loading="lazy" alt="Handen schikken gedroogde bloemen in een bakje op de toonbank"></li>
-      </ul>
     </section>
   </main>
 
-  <!-- Voet. WP: logo, korte zin, adres en contact komen uit de site-instellingen. -->
+  <!-- Voet: het groene veld. De droogbloemen en grassen onderaan worden getekend in js/krans.js
+       en wuiven mee als je er met de muis doorheen gaat.
+       WP: logo, korte zin, adres en contact komen uit de site-instellingen, de links uit het menu. -->
   <footer class="voet">
     <div class="voet__binnen">
       <div class="voet__merk">
         <img src="assets/img/logo/logo-wit.png" width="613" height="87" loading="lazy" alt="vlas en gras">
-        <p>Creatieve workshops met droogbloemen en -grassen. Maak je eigen creatie!</p>
+        <p>Creatieve workshops met droogbloemen en &#8209;grassen. <span>Maak je eigen creatie!</span></p>
       </div>
+      <nav class="voet__blok" aria-label="Onderaan de pagina">
+        <h3>Bekijk</h3>
+        <a href="#zo-gaat-het">Zo gaat het</a><br>
+        <a href="#workshops">Workshops</a><br>
+        <a href="#groepen">Met je groep</a>
+      </nav>
       <address class="voet__blok">
         <h3>Adres</h3>
         Sluiskolk 14<br>Vroomshoop
@@ -546,12 +442,13 @@
         <a href="https://www.instagram.com/vlas_en_gras/" rel="noopener">Instagram @vlas_en_gras</a>
       </div>
     </div>
+    <div class="voet__veld" aria-hidden="true"><canvas data-veld></canvas></div>
     <p class="voet__klein">© vlas en gras</p>
   </footer>
 
   <a class="btn zweef" href="#reserveren">Reserveer</a>
 
-  <script src="js/krans.js?v=20261223f"></script>
-  <script src="js/main.js?v=20261223b"></script>
+  <script src="js/krans.js?v=20261224c"></script>
+  <script src="js/main.js?v=20261224c"></script>
 </body>
 </html>
